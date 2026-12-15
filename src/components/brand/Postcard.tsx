@@ -27,6 +27,8 @@ interface PostcardProps {
   /** Hover lift with a slight tilt (default on) */
   lift?: boolean
   priority?: boolean
+  /** sizes attribute for the photo's webp srcset */
+  sizes?: string
   tone?: string
   /** Written back side. When given, the card gets a flip button. */
   back?: React.ReactNode
@@ -52,6 +54,7 @@ export function Postcard({
   float = false,
   lift = true,
   priority,
+  sizes,
   tone,
   back,
   flipped: flippedProp,
@@ -69,7 +72,7 @@ export function Postcard({
 
   const front = (
     <Stamp className="h-full">
-      <PhotoFrame src={image} alt={alt} ratio={ratio} tone={tone} priority={priority}>
+      <PhotoFrame src={image} alt={alt} ratio={ratio} tone={tone} priority={priority} sizes={sizes}>
         {children}
       </PhotoFrame>
       <div className="flex items-baseline justify-between gap-3 px-1 pt-2.5 pb-0.5">

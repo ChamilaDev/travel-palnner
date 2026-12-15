@@ -21,7 +21,7 @@ export function SiteNav() {
         <Link to="/" aria-label="Postmark home" className="rounded-md focus-visible:ring-2 focus-visible:ring-ink focus-visible:outline-none">
           <Logo />
         </Link>
-        <nav aria-label="Main" className="ml-[18px] hidden items-center gap-0.5 md:flex">
+        <nav aria-label="Main" className="ml-[18px] hidden items-center gap-0.5 lg:flex">
           {LINKS.map((l) =>
             l.to.includes('#') ? (
               <Link key={l.to} to={l.to} className={navLinkClasses()}>
@@ -35,7 +35,7 @@ export function SiteNav() {
           )}
         </nav>
         <span className="grow" />
-        <NavLink to="/trips" className={({ isActive }) => cn(navLinkClasses(isActive), 'hidden md:inline-flex')}>
+        <NavLink to="/trips" className={({ isActive }) => cn(navLinkClasses(isActive), 'hidden lg:inline-flex')}>
           Sign in
         </NavLink>
         <Button asChild className="hidden sm:inline-flex">
@@ -46,7 +46,7 @@ export function SiteNav() {
         </Button>
         <Sheet>
           <SheetTrigger asChild>
-            <Button variant="outline" size="icon" className="md:hidden" aria-label="Open menu">
+            <Button variant="outline" size="icon" className="lg:hidden" aria-label="Open menu">
               <Menu aria-hidden />
             </Button>
           </SheetTrigger>

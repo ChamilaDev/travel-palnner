@@ -37,7 +37,8 @@ import type { ChangeTag } from '@/lib/plan-types'
 import { requestChange } from '@/lib/planner-ai'
 import { pop } from '@/lib/motion'
 import { cn, formatMoney, type Currency } from '@/lib/utils'
-import { BRIEF_LABELS, BRIEF_OPTIONS, briefWords, useBrief, type BriefKey } from '@/store/brief'
+import { BRIEF_OPTIONS, useBrief } from '@/store/brief'
+import { BriefSentence } from '@/components/plan/BriefSentence'
 import { openVoteCount, useGroup } from '@/store/group'
 import { useMoney } from '@/store/money'
 import { useDayStops, usePlan } from '@/store/plan'
@@ -67,41 +68,11 @@ function Specimen({ label, children, className }: { label: string; children: Rea
 
 /* ---------- Brief tokens (brief store) ---------- */
 
-function BriefToken({ k }: { k: BriefKey }) {
-  const word = useBrief((s) => briefWords(s.index)[k])
-  const cycle = useBrief((s) => s.cycle)
-  return (
-    <button
-      type="button"
-      onClick={() => cycle(k)}
-      aria-label={`Change ${BRIEF_LABELS[k]}: ${word}`}
-      className="token focus-visible:ring-2 focus-visible:ring-blue focus-visible:outline-none"
-    >
-      <AnimatePresence mode="wait" initial={false}>
-        <motion.span
-          key={word}
-          className="inline-block"
-          initial={{ opacity: 0, y: 6 }}
-          animate={{ opacity: 1, y: 0 }}
-          exit={{ opacity: 0, y: -6 }}
-          transition={{ duration: 0.2 }}
-        >
-          {word}
-        </motion.span>
-      </AnimatePresence>
-    </button>
-  )
-}
-
 function BriefDemo() {
   const reset = useBrief((s) => s.reset)
-  const T = BriefToken
   return (
     <Specimen label="Brief sentence · store/brief.ts">
-      <p className="font-serif text-[30px] leading-[1.25]">
-        I want <T k="days" /> days in <T k="where" /> with <T k="who" />, at a <T k="pace" /> pace. We love{' '}
-        <T k="love" />, and we’d spend about <T k="budget" /> each.
-      </p>
+      <BriefSentence />
       <div className="flex flex-wrap items-center justify-between gap-3">
         <span className="text-xs text-ink-3">
           Tap any underlined word to change it · {Object.values(BRIEF_OPTIONS).reduce((n, o) => n * o.length, 1)} combinations
