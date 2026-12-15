@@ -1,5 +1,5 @@
 import { Link, NavLink } from 'react-router-dom'
-import { Check, ChevronDown, Globe, Plus, Route, Share, Users, Wallet } from 'lucide-react'
+import { Check, ChevronDown, Globe, Plus, Route, Share, Smartphone, Users, Wallet } from 'lucide-react'
 import { toast } from 'sonner'
 import { Logo } from '@/components/brand/Logo'
 import { Stamp } from '@/components/brand/Stamp'
@@ -137,6 +137,22 @@ export function AppNav() {
         <TripTabs className="ml-2 hidden lg:flex" />
         <span className="grow" />
         <AvatarStack people={PEOPLE} size={32} className="mr-1 hidden md:flex lg:hidden xl:flex" />
+        <Button asChild variant="ghost" size="sm" className="hidden md:inline-flex">
+          <Link to="/m/today">
+            <Smartphone aria-hidden />
+            Phone view
+          </Link>
+        </Button>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button asChild variant="ghost" size="icon" aria-label="Phone view" className="md:hidden">
+              <Link to="/m/today">
+                <Smartphone className="size-5" aria-hidden />
+              </Link>
+            </Button>
+          </TooltipTrigger>
+          <TooltipContent>Phone view</TooltipContent>
+        </Tooltip>
         <Button variant="outline" size="sm" onClick={share} className="hidden sm:inline-flex">
           <Share aria-hidden />
           Share
