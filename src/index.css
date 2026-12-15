@@ -81,7 +81,10 @@
 /* Postage-stamp perforated edge. Put on a wrapper with padding: 9px and a surface background. */
 @utility stamp {
   padding: 9px; background: var(--surface);
-  mask: radial-gradient(circle at 5px 5px, transparent 3.6px, #000 4px) -5px -5px / 10px 10px;
+  /* Holes only along the edge: a solid inner layer (inset 5px) over the tiled perforation. */
+  mask:
+    linear-gradient(#000 0 0) center / calc(100% - 10px) calc(100% - 10px) no-repeat,
+    radial-gradient(circle at 5px 5px, transparent 3.6px, #000 4px) -5px -5px / 10px 10px;
   filter: drop-shadow(0 8px 14px rgb(19 33 44 / .14));
 }
 
