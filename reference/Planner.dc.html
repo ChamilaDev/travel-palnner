@@ -1,0 +1,198 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark — Trip planner</title>
+
+<link rel="stylesheet" href="./postmark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pm" style="min-height: 1110px; position: relative; overflow: hidden">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)"><div class="wrap nav" style="max-width: 1440px; gap: 16px">
+<a href="Main.dc.html" class="logo" aria-label="Postmark home"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="15" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1"></circle><path d="M12 15.5l2.2 2.2 4.3-5" fill="none" stroke="#e5542a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 9c2.5-2 5-2 7.5 0s5 2 7.5 0M22 15c2.5-2 5-2 7.5 0s5 2 7.5 0M22 21c2.5-2 5-2 7.5 0s5 2 7.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Postmark</a>
+
+<span style="width: 1px; height: 26px; background: var(--line); margin: 0 4px"></span>
+<a href="Trips.dc.html" class="row" style="gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line)"><span class="stamp" style="padding: 4px; width: 34px; height: 34px; filter: none; background: var(--sun)"><span style="display: block; width: 100%; height: 100%; background: #c99a2e; border-radius: 2px"></span></span><span class="col" style="line-height: 1.2"><b class="sm">Portugal, slowly</b><span class="xs t3">14–19 Mar 2027 · 4 friends</span></span><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<nav class="row hide-m" style="gap: 2px; margin-left: 8px" aria-label="Trip"><a href="Planner.dc.html" class="nl on"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 16h6.5a3.5 3.5 0 0 0 0-7h-1"></path></svg>Itinerary</a><a href="Budget.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M16 14h.01"></path></svg>Budget</a><a href="Group.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Together<span class="tag tg-o" style="height: 18px; padding: 0 6px">3</span></a></nav>
+<span class="grow"></span>
+<span class="row hide-m" style="margin-right: 4px"><span class="av" style="width: 32px; height: 32px; background: #f2c94c; color: #13212c">NP</span><span class="av" style="width: 32px; height: 32px; background: #2442c9; color: #fff; margin-left: -8px">IW</span><span class="av" style="width: 32px; height: 32px; background: #e5542a; color: #fff; margin-left: -8px">ML</span><span class="av" style="width: 32px; height: 32px; background: #2f6e4f; color: #fff; margin-left: -8px">TB</span></span>
+<a href="Group.dc.html" class="btn btn-o sm"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>Share</a>
+<a href="Trips.dc.html" class="icb" aria-label="My trips"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+</div></header>
+
+<main>
+<div class="g-m1" style="display: grid; grid-template-columns: 240px minmax(0, 1fr) 440px; min-height: 1030px; max-width: 1440px; margin: 0 auto">
+<aside class="col" style="gap: 6px; padding: 22px 16px; border-right: 1px solid var(--line)">
+<span class="kicker" style="padding: 0 8px 8px">6 days</span>
+<sc-for list="{{dayList}}" as="d" hint-placeholder-count="6"><button type="button" onClick="{{d.pick}}" aria-pressed="{{d.sel}}" class="row" style="gap: 12px; padding: 10px; border-radius: 14px; border: 0; background: {{d.bg}}; color: {{d.fg}}; cursor: pointer; text-align: left; transition: background .25s">
+<span class="serif" style="font-size: 34px; line-height: 1; width: 30px">{{d.n}}</span><span class="col grow" style="min-width: 0"><b class="sm">{{d.city}}</b><span class="xs" style="opacity: .75">{{d.date}}</span></span><span class="xs num" style="opacity: .8">{{d.wx}}</span></button></sc-for>
+<div class="card" style="margin-top: 14px; padding: 14px"><span class="mono t3">The route</span>
+<svg viewBox="0 0 200 220" width="100%" height="200" role="img" aria-label="Route: Lisbon to Sintra and back, then Porto" style="margin-top: 6px"><path d="M120 10 C 112 50, 100 70, 96 100 S 70 160, 66 210" fill="none" stroke="#c4cbbf" stroke-width="2"></path><path d="M150 20 C 160 60, 140 80, 150 120 S 130 190, 150 215" fill="none" stroke="#e5e8e0" stroke-width="1"></path><path d="M60 182 L40 172 M60 182 C 90 150, 100 90, 118 36" fill="none" stroke="#2442c9" stroke-width="2.5" stroke-dasharray="6 5" stroke-linecap="round" style="animation: pm-dash 1.6s linear infinite"></path><circle cx="60" cy="182" r="6" fill="#13212c"></circle><circle cx="40" cy="172" r="5" fill="#e5542a"></circle><circle cx="118" cy="36" r="6" fill="#13212c"></circle><text x="72" y="196" font-family="Schibsted Grotesk" font-size="12" font-weight="700" fill="#13212c">Lisbon</text><text x="8" y="160" font-family="Schibsted Grotesk" font-size="11" fill="#5f6c74">Sintra</text><text x="128" y="40" font-family="Schibsted Grotesk" font-size="12" font-weight="700" fill="#13212c">Porto</text></svg></div>
+<div class="card" style="padding: 14px"><div class="row sp"><span class="mono t3">Ideas shelf</span><span class="xs t3">{{shelfN}}</span></div><div class="col" style="gap: 8px; margin-top: 10px"><sc-for list="{{shelf}}" as="s" hint-placeholder-count="3"><div class="row" style="gap: 8px"><span class="av" style="width: 22px; height: 22px; font-size: 9px; background: {{s.bg}}; color: {{s.fg}}">{{s.ini}}</span><span class="xs grow" style="font-weight: 600">{{s.name}}</span><button type="button" class="icb" style="width: 28px; height: 28px" aria-label="Add {{s.name}} to this day" onClick="{{s.add}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button></div></sc-for></div></div>
+</aside>
+
+<section class="col" style="padding: 24px 30px 40px; gap: 16px; min-width: 0">
+<div class="row sp wr" style="gap: 12px; align-items: flex-end"><div class="col" style="gap: 4px"><span class="mono t3">Day {{cur.n}} · {{cur.date}} · {{cur.city}}</span><h1 class="d2" style="font-size: 46px">{{cur.title}}</h1></div>
+<div class="row" style="gap: 8px"><sc-if value="{{canUndo}}" hint-placeholder-val="{{ false }}"><button type="button" class="btn btn-o sm" onClick="{{undo}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7v6h6M21 17a9 9 0 0 0-15-6.7L3 13"></path></svg>Undo</button></sc-if><button type="button" class="btn btn-o sm" onClick="{{addStop}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add a stop</button></div></div>
+<div class="row wr sm t2" style="gap: 18px; padding-bottom: 14px; border-bottom: 1.5px dashed var(--line-2)"><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s7-6.2 7-12a7 7 0 1 0-14 0c0 5.8 7 12 7 12zM12 12.5a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5z"></path></svg><b style="color: var(--ink)">{{stopN}}</b> stops</span><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM7 22l3-7 2 2v5M10 11l1-4 3 2 3 1M9 7l-3 3v3"></path></svg><b style="color: var(--ink)">{{cur.walk}}</b> on foot</span><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10h12M4 14h9M19 6a7.7 7.7 0 0 0-5.2-2A7.9 7.9 0 0 0 6 12c0 4.4 3.5 8 7.8 8 2 0 3.8-.8 5.2-2"></path></svg><b style="color: var(--ink)">{{dayCost}}</b> for the group</span><span class="row" style="gap: 6px"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2"></path></svg><b style="color: var(--ink)">{{cur.wx}}</b>, dry until 4 pm</span></div>
+
+<div class="col">
+<sc-for list="{{stops}}" as="s" hint-placeholder-count="5"><div class="col" style="animation: pm-up .4s both; animation-delay: {{s.d}}">
+<div class="row" style="gap: 14px; padding: 12px 14px; border-radius: 16px; background: {{s.bg}}; border: 1.5px solid {{s.bd}}; transition: background .3s, border-color .3s">
+<span class="mono" style="width: 46px; color: var(--ink-2)">{{s.t}}</span>
+<span style="width: 38px; height: 38px; border-radius: 50%; background: var(--surface); border: 1px solid var(--line); display: grid; place-items: center; color: var(--ink-2); flex: none"><sc-if value="{{s.k_fly}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M17.8 19.2L16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"></path></svg></sc-if><sc-if value="{{s.k_stay}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 4v16M2 8h18a2 2 0 0 1 2 2v10M2 17h20M6 8v9"></path></svg></sc-if><sc-if value="{{s.k_walk}}" hint-placeholder-val="{{ true }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM7 22l3-7 2 2v5M10 11l1-4 3 2 3 1M9 7l-3 3v3"></path></svg></sc-if><sc-if value="{{s.k_see}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3zM12 17a4 4 0 1 0 0-8 4 4 0 0 0 0 8z"></path></svg></sc-if><sc-if value="{{s.k_food}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3zm0 0v7"></path></svg></sc-if><sc-if value="{{s.k_train}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 3h12a2 2 0 0 1 2 2v10a3 3 0 0 1-3 3H7a3 3 0 0 1-3-3V5a2 2 0 0 1 2-2zM4 11h16M8 15h.01M16 15h.01M8 18l-2 3M16 18l2 3"></path></svg></sc-if><sc-if value="{{s.k_view}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 17a5 5 0 1 0 0-10 5 5 0 0 0 0 10zM12 1v2M12 21v2M4.2 4.2l1.4 1.4M18.4 18.4l1.4 1.4M1 12h2M21 12h2"></path></svg></sc-if><sc-if value="{{s.k_tour}}" hint-placeholder-val="{{ false }}"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM16.2 7.8l-2.1 6.4-6.4 2.1 2.1-6.4z"></path></svg></sc-if>
+</span>
+<button type="button" onClick="{{s.open}}" class="col grow" style="border: 0; background: none; padding: 0; text-align: left; cursor: pointer; min-width: 0"><span class="row" style="gap: 8px"><b style="font-size: 15.5px">{{s.name}}</b><sc-if value="{{s.changed}}" hint-placeholder-val="{{ false }}"><span class="tag tg-g">{{s.changeNote}}</span></sc-if></span><span class="xs t3">{{s.note}}</span></button>
+<span class="tag {{s.tc}}">{{s.kl}}</span>
+<span class="sm num t2" style="width: 52px; text-align: right">{{s.cost}}</span>
+<span class="row" style="gap: 0"><button type="button" class="icb" style="width: 32px; height: 32px" aria-label="Move up" onClick="{{s.up}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 9l4-4 4 4M8 15l4 4 4-4"></path></svg></button><button type="button" class="icb" style="width: 32px; height: 32px" aria-label="Remove {{s.name}}" onClick="{{s.remove}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></span>
+</div>
+<sc-if value="{{s.hasLeg}}" hint-placeholder-val="{{ true }}"><div class="row xs t3" style="gap: 8px; height: 30px; margin-left: 82px; padding-left: 14px; border-left: 2px dashed var(--line-2)"><svg class="i s13" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 16h6.5a3.5 3.5 0 0 0 0-7h-1"></path></svg>{{s.leg}}</div></sc-if>
+</div></sc-for>
+</div>
+
+<div class="card" style="padding: 14px; border-radius: 20px; margin-top: 8px; box-shadow: var(--pop)">
+<label class="row" style="gap: 10px; padding: 0 6px"><span style="color: var(--blue)"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg></span><input value="{{askText}}" onInput="{{setAsk}}" placeholder="Ask for a change: “start later”, “cheaper lunch”, “something for a rainy afternoon”" aria-label="Ask for a change" style="flex: 1; height: 44px; border: 0; outline: 0; background: transparent; font: inherit; font-size: 15px; min-width: 0"><button type="button" class="btn btn-b sm" onClick="{{sendAsk}}">Change it<svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M12 5l7 7-7 7"></path></svg></button></label>
+<div class="row wr" style="gap: 6px; margin-top: 10px; padding: 0 6px"><sc-for list="{{asks}}" as="a" hint-placeholder-count="3"><button type="button" class="chip" style="height: 30px; font-size: 13px" onClick="{{a.pick}}">{{a.label}}</button></sc-for></div>
+<sc-if value="{{hasReply}}" hint-placeholder-val="{{ false }}"><div class="row sm" style="gap: 10px; margin-top: 12px; padding: 10px 12px; border-radius: 12px; background: var(--green-soft); color: #234f3a; animation: pm-pop2 .3s both"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg><span>{{reply}}</span></div></sc-if>
+</div>
+</section>
+
+<aside class="col" style="gap: 14px; padding: 22px 22px 40px 0">
+<div class="card" style="position: relative; height: 520px; overflow: hidden; background: #dfe6dc">
+<svg viewBox="0 0 640 640" width="100%" height="100%" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Map of the day’s stops, numbered in order" style="position: absolute; inset: 0">
+<path d="M0 570 C 160 530, 300 610, 640 550 L640 640 L0 640z" fill="#a9cbc6"></path>
+<g fill="none" stroke="#f6f7f2" stroke-width="12" stroke-linecap="round"><path d="M40 200 L600 260"></path><path d="M200 40 L260 600"></path><path d="M420 40 L380 580"></path><path d="M60 420 L600 380"></path></g>
+<g fill="none" stroke="#eef1ea" stroke-width="5"><path d="M100 80 L560 120"></path><path d="M320 40 L330 560"></path><path d="M520 40 L500 560"></path><path d="M40 320 L600 330"></path></g>
+<rect x="90" y="250" width="90" height="70" rx="12" fill="#c9dbb9"></rect><rect x="450" y="120" width="120" height="80" rx="14" fill="#c9dbb9"></rect>
+<path d="{{routeD}}" fill="none" stroke="#2442c9" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="9 7" style="animation: pm-dash 1.4s linear infinite"></path>
+<sc-for list="{{pins}}" as="p" hint-placeholder-count="5"><g style="animation: pm-pop2 .35s both; animation-delay: {{p.d}}"><circle cx="{{p.x}}" cy="{{p.y}}" r="{{p.r}}" fill="{{p.c}}" stroke="#fbfbf7" stroke-width="3"></circle><text x="{{p.x}}" y="{{p.ty}}" text-anchor="middle" font-family="Schibsted Grotesk" font-size="14" font-weight="700" fill="#fbfbf7">{{p.n}}</text></g></sc-for>
+</svg>
+<div class="row" style="position: absolute; top: 12px; left: 12px; right: 12px; gap: 6px"><span class="seg" style="background: rgba(251,251,247,.9)"><button type="button" class="on">Map</button><button type="button">Satellite</button></span><span class="grow"></span><button type="button" class="icb" aria-label="Zoom in" style="background: var(--surface)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></button><button type="button" class="icb" aria-label="Zoom out" style="background: var(--surface)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14"></path></svg></button></div>
+<div class="row sm" style="position: absolute; left: 12px; bottom: 12px; gap: 8px; padding: 8px 12px; border-radius: 999px; background: var(--surface); box-shadow: var(--pop)"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 2l20 20M8.5 16.5a5 5 0 0 1 7 0M2 8.8a15 15 0 0 1 4.2-2.6M10.7 5.1A15 15 0 0 1 22 8.8M5 12.9a10 10 0 0 1 5.2-2.7M19 12.9a10 10 0 0 0-2.2-1.6M12 20h.01"></path></svg>Saved for offline</div>
+</div>
+<div class="card" style="padding: 16px 18px"><b class="h3">Before you go</b>
+<div class="col sm" style="gap: 10px; margin-top: 12px">
+<div class="row" style="gap: 10px"><span style="color: var(--green)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg></span><span class="grow">All stops open on {{cur.date}}</span></div>
+<div class="row" style="gap: 10px"><span style="color: var(--orange)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"></path></svg></span><span class="grow">{{bookNote}}</span><a href="Budget.dc.html" class="xs" style="font-weight: 700; text-decoration: underline">Book</a></div>
+<div class="row" style="gap: 10px"><span style="color: var(--blue)"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M23 12a11.05 11.05 0 0 0-22 0zM18.5 12a3.5 3.5 0 0 0-7 0M12 12v8a2 2 0 0 0 4 0"></path></svg></span><span class="grow">20% chance of showers after 4 pm</span></div>
+</div></div>
+<div class="card" style="padding: 16px 18px"><div class="row sp"><b class="h3">From the group</b><a href="Group.dc.html" class="xs t3">See all</a></div>
+<div class="row" style="gap: 10px; margin-top: 12px; align-items: flex-start"><span class="av" style="width: 30px; height: 30px; background: #e5542a; color: #fff">ML</span><div class="col"><span class="sm"><b>Mei</b> on Pena Palace</span><span class="sm t2">Can we do the park trail after? The palace is busy by noon.</span></div></div>
+</div>
+</aside>
+</div>
+
+<sc-if value="{{drawerOpen}}" hint-placeholder-val="{{ false }}">
+<div class="scrim" onClick="{{closeDrawer}}"></div>
+<aside class="drawer" role="dialog" aria-label="{{sel.name}}">
+<div class="ph" style="height: 240px; --tone: {{sel.tone}}; flex: none"><span class="cap">img · {{sel.name}}</span><button type="button" class="icb" aria-label="Close" onClick="{{closeDrawer}}" style="position: absolute; top: 14px; right: 14px; background: var(--surface)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M18 6L6 18M6 6l12 12"></path></svg></button></div>
+<div class="col" style="padding: 22px 24px; gap: 16px; overflow: auto">
+<div class="col" style="gap: 6px"><span class="tag {{sel.tc}}" style="align-self: flex-start">{{sel.kl}}</span><h2 class="h1">{{sel.name}}</h2><span class="t2">{{sel.note}}</span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px"><div class="col" style="padding: 12px; border-radius: 12px; background: var(--bg)"><span class="xs t3">Arrive</span><b class="num">{{sel.t}}</b></div><div class="col" style="padding: 12px; border-radius: 12px; background: var(--bg)"><span class="xs t3">Group cost</span><b class="num">{{sel.cost}}</b></div><div class="col" style="padding: 12px; border-radius: 12px; background: var(--bg)"><span class="xs t3">Hours</span><b>9:30–18:30</b></div></div>
+<div class="col" style="gap: 8px"><b class="sm">Good to know</b><ul style="margin: 0; padding-left: 18px; color: var(--ink-2); font-size: 14px; line-height: 1.6"><li>Last entry an hour before closing.</li><li>Busiest from 11:00 to 15:00; arrive early.</li><li>Steep paths, wear proper shoes.</li></ul></div>
+<div class="col" style="gap: 8px"><b class="sm">Swap for something similar</b><sc-for list="{{alts}}" as="a" hint-placeholder-count="2"><button type="button" onClick="{{a.pick}}" class="row" style="gap: 12px; padding: 10px; border-radius: 12px; border: 1px solid var(--line); background: var(--surface); cursor: pointer; text-align: left"><span class="ph" style="width: 48px; height: 48px; border-radius: 10px; --tone: {{a.tone}}; flex: none"></span><span class="col grow"><b class="sm">{{a.name}}</b><span class="xs t3">{{a.meta}}</span></span><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 3l4 4-4 4M20 7H4M8 21l-4-4 4-4M4 17h16"></path></svg></button></sc-for></div>
+<div class="row" style="gap: 8px; margin-top: 4px"><a href="Budget.dc.html" class="btn btn-k grow"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"></path></svg>Book tickets</a><button type="button" class="btn btn-o" onClick="{{closeDrawer}}">Done</button></div>
+</div>
+</aside>
+</sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1110}}'>
+const TRIP = { name: 'Portugal, slowly', dates: '14–19 Mar 2027', people: 4 };
+const PEOPLE = [['Nadia', 'NP', '#f2c94c', '#13212c'], ['Isuru', 'IW', '#2442c9', '#fff'], ['Mei', 'ML', '#e5542a', '#fff'], ['Tom', 'TB', '#2f6e4f', '#fff']];
+const KIND = { fly: ['Flight', 'tg-b'], stay: ['Stay', 'tg-g'], walk: ['Wander', 'tg-n'], see: ['Sight', 'tg-o'], food: ['Food', 'tg-s'], train: ['Train', 'tg-b'], view: ['Viewpoint', 'tg-o'], tour: ['Tour', 'tg-o'] };
+const DAYS = [
+  { n: 1, date: 'Sun 14 Mar', city: 'Lisbon', title: 'Land, then Alfama', wx: '19°', wxi: 'sun', walk: '4.2 km', cost: 96, stops: [
+    ['11:40', 'fly', 'Land at Lisbon airport', 'TP from Colombo via Doha', 0, 'Metro red line, 35 min', 120, 640],
+    ['13:30', 'stay', 'Check in at Casa do Largo', 'Alfama · 3 nights', 0, '8 min walk', 330, 470],
+    ['15:00', 'walk', 'Alfama lanes and Sé Cathedral', '2 h · steep, wear trainers', 0, '6 min walk', 380, 420],
+    ['17:40', 'view', 'Miradouro de Santa Luzia', 'Golden hour over the river', 0, '12 min walk', 450, 400],
+    ['19:30', 'food', 'Dinner and fado in Mouraria', 'Table for 4 at 19:30', 96, '', 410, 330]] },
+  { n: 2, date: 'Mon 15 Mar', city: 'Lisbon', title: 'Belém by the river', wx: '18°', wxi: 'cloud', walk: '7.8 km', cost: 168, stops: [
+    ['09:30', 'food', 'Custard tarts in Belém', 'Go early, the queue grows by 10', 12, 'Tram 15E, 25 min', 120, 470],
+    ['10:30', 'see', 'Jerónimos Monastery', '1 h 15 · book a 10:30 slot', 48, '10 min walk', 190, 430],
+    ['13:00', 'walk', 'Riverside walk to MAAT', '2.5 km along the Tagus', 0, 'Bus 728, 15 min', 290, 480],
+    ['16:00', 'walk', 'LX Factory', 'Bookshops and coffee', 28, 'Tram + walk, 30 min', 360, 400],
+    ['18:40', 'view', 'Sunset at Senhora do Monte', 'Highest viewpoint in the city', 0, '', 470, 300]] },
+  { n: 3, date: 'Tue 16 Mar', city: 'Sintra', title: 'Palaces in the hills', wx: '16°', wxi: 'cloud', walk: '9.1 km', cost: 188, stops: [
+    ['08:40', 'train', 'Train Rossio → Sintra', '40 min · €2.40 each way', 19, 'Bus 434, 20 min', 140, 500],
+    ['10:00', 'see', 'Pena Palace', 'Timed entry 10:00 · 2 h', 80, '25 min walk downhill', 300, 280],
+    ['13:00', 'food', 'Lunch in Sintra village', 'Try the travesseiros', 64, '8 min walk', 250, 420],
+    ['14:30', 'see', 'Quinta da Regaleira', 'The initiation well · 1 h 30', 60, 'Train back, 40 min', 420, 380],
+    ['19:30', 'food', 'Dinner back in Alfama', 'Easy night', 0, '', 520, 460]] },
+  { n: 4, date: 'Wed 17 Mar', city: 'Porto', title: 'North by train', wx: '15°', wxi: 'umbrella', walk: '3.6 km', cost: 152, stops: [
+    ['10:09', 'train', 'Alfa Pendular to Porto', '2 h 50 · seats 34–37, coach 5', 132, 'Metro D, 12 min', 160, 520],
+    ['13:30', 'stay', 'Check in by the Ribeira', '2 nights · river view', 0, '5 min walk', 300, 470],
+    ['15:30', 'see', 'São Bento station tiles', '20 min · free', 0, '15 min walk', 330, 340],
+    ['18:10', 'view', 'Sunset on Dom Luís I Bridge', 'Top deck, bring a jacket', 0, '10 min walk', 430, 420],
+    ['20:00', 'food', 'Francesinha supper', 'Hearty, share one', 20, '', 500, 330]] },
+  { n: 5, date: 'Thu 18 Mar', city: 'Porto', title: 'Port, tiles and the river', wx: '17°', wxi: 'sun', walk: '6.4 km', cost: 212, stops: [
+    ['10:00', 'walk', 'Bolhão market and Rua de Santa Catarina', 'Breakfast on the go', 24, '12 min walk', 200, 300],
+    ['12:00', 'tour', 'Six-bridges river cruise', '50 min · from the Ribeira', 72, 'Cross the bridge, 10 min', 300, 470],
+    ['15:00', 'tour', 'Port cellar tasting in Gaia', '3 ports each · 1 h', 88, '8 min walk uphill', 420, 520],
+    ['18:20', 'view', 'Jardim do Morro', 'Sunset over the old town', 0, 'Walk back, 15 min', 470, 410],
+    ['20:00', 'food', 'Last big dinner', 'Seafood rice for four', 28, '', 380, 360]] },
+  { n: 6, date: 'Fri 19 Mar', city: 'Porto', title: 'Slow morning, fly home', wx: '18°', wxi: 'sun', walk: '2.1 km', cost: 40, stops: [
+    ['10:30', 'food', 'Long breakfast in Cedofeita', 'No alarms today', 40, '10 min walk', 220, 360],
+    ['12:30', 'walk', 'Gift shopping: tins and tiles', 'Conservas for home', 0, 'Metro E, 30 min', 330, 410],
+    ['17:15', 'fly', 'Flight OPO → Colombo', 'Check-in closes 16:15', 0, '', 480, 520]] }
+];
+const fmtE = (n) => '€' + n.toLocaleString('en-US');
+const ICON = { fly: 'plane', stay: 'bed', walk: 'walk', see: 'camera', food: 'fork', train: 'train', view: 'sun', tour: 'compass' };
+const kflags = (k) => ({ k_fly: k === 'fly', k_stay: k === 'stay', k_walk: k === 'walk', k_see: k === 'see', k_food: k === 'food', k_train: k === 'train', k_view: k === 'view', k_tour: k === 'tour' });
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const di = st.di ?? 2;
+    const D = DAYS[di];
+    const edits = st.edits || {};
+    const hist = st.hist || [];
+    const stops = edits[di] || D.stops.map((s) => ({ s, ch: '' }));
+    const setStops = (ns, reply) => this.setState({ edits: { ...edits, [di]: ns }, hist: hist.concat([{ di, prev: stops }]), reply: reply || '' });
+    const TONES = ['#d9cfb8', '#c9d7d3', '#d8c9a7', '#cbd9c2', '#e2d6c4'];
+    const shelf = st.shelf || [['Tile museum', 'ML'], ['Time Out market', 'TB'], ['Cascais beach afternoon', 'IW']];
+    const P = { NP: ['#f2c94c', '#13212c'], IW: ['#2442c9', '#fff'], ML: ['#e5542a', '#fff'], TB: ['#2f6e4f', '#fff'] };
+    const apply = (k) => {
+      if (k === 0) { const idx = stops.findIndex((x, i) => i > 0 && i < stops.length - 1 && x.s[1] !== 'food' && x.s[1] !== 'train'); if (idx < 0) return; const ns = stops.filter((_, i) => i !== idx).map((x, i) => (i === idx - 1 ? { ...x, ch: 'Longer here' } : x)); setStops(ns, 'Dropped “' + stops[idx].s[2] + '” and gave you more time before it. Still home by 7.'); }
+      if (k === 1) { const idx = stops.findIndex((x) => x.s[1] === 'food'); if (idx < 0) return; const ns = stops.map((x, i) => (i === idx ? { s: [x.s[0], 'food', 'Vegetarian lunch nearby', 'Mushroom açorda, 6 min walk', x.s[4], x.s[5], x.s[6], x.s[7]], ch: 'Vegetarian' } : x)); setStops(ns, 'Swapped to a vegetarian place 6 minutes away. Same price.'); }
+      if (k === 2) { const ns = stops.concat([{ s: ['16:30', 'see', 'Rainy backup: National Tile Museum', 'Only if it rains · €5 each', 20, '', 560, 220], ch: 'Backup' }]); const last = ns[ns.length - 2]; if (last && !last.s[5]) ns[ns.length - 2] = { ...last, s: last.s.slice(0, 5).concat(['Tram, 18 min'], last.s.slice(6)) }; setStops(ns, 'Added an indoor backup for the afternoon. It only shows if rain is forecast.'); }
+    };
+    const ASK = ['Make this day slower', 'Swap lunch for vegetarian', 'Add a rainy-day backup'];
+    const total = stops.reduce((s, x) => s + x.s[4], 0);
+    const pins = stops.map((x, i) => ({ x: x.s[6], y: x.s[7], ty: x.s[7] + 5, n: i + 1, r: st.sel === i ? 21 : 17, c: x.ch ? '#2f6e4f' : st.sel === i ? '#2442c9' : '#13212c', d: (i * 0.07).toFixed(2) + 's' }));
+    const sel = st.sel != null && stops[st.sel] ? stops[st.sel] : null;
+    const txt = (st.ask || '').toLowerCase();
+    return {
+      dayList: DAYS.map((d, i) => ({ n: d.n, city: d.city, date: d.date, wx: d.wx, sel: i === di ? 'true' : 'false', bg: i === di ? 'var(--ink)' : 'transparent', fg: i === di ? '#fff' : 'var(--ink)', pick: () => this.setState({ di: i, sel: null, reply: '' }) })),
+      shelfN: shelf.length + ' saved', shelf: shelf.map(([name, who]) => ({ name, ini: who, bg: P[who][0], fg: P[who][1], add: () => { const ns = stops.concat([{ s: ['17:00', 'see', name, 'Added from the ideas shelf', 0, '', 520, 260], ch: 'Added' }]); this.setState({ edits: { ...edits, [di]: ns }, hist: hist.concat([{ di, prev: stops }]), shelf: shelf.filter((x) => x[0] !== name), reply: 'Added “' + name + '” at 17:00.' }); } })),
+      cur: D, stopN: stops.length, dayCost: fmtE(total),
+      canUndo: hist.length > 0, undo: () => { const h = hist[hist.length - 1]; this.setState({ edits: { ...edits, [h.di]: h.prev }, hist: hist.slice(0, -1), di: h.di, reply: 'Undone.' }); },
+      addStop: () => apply(2),
+      stops: stops.map((x, i) => { const s = x.s; return { t: s[0], ...kflags(s[1]), kl: KIND[s[1]][0], tc: KIND[s[1]][1], name: s[2], note: s[3], cost: s[4] ? fmtE(s[4]) : 'Free', leg: s[5], hasLeg: !!s[5] && i < stops.length - 1, changed: !!x.ch, changeNote: x.ch, bg: st.sel === i ? 'var(--blue-soft)' : x.ch ? 'var(--green-soft)' : 'var(--surface)', bd: st.sel === i ? 'var(--blue)' : x.ch ? '#bcdcc8' : 'var(--line)', d: (i * 0.05).toFixed(2) + 's',
+        open: () => this.setState({ sel: i, drawer: true }),
+        up: () => { if (i === 0) return; const ns = stops.slice(); [ns[i - 1], ns[i]] = [ns[i], ns[i - 1]]; setStops(ns, 'Moved “' + s[2] + '” earlier. Times will re-check when you save.'); },
+        remove: () => setStops(stops.filter((_, j) => j !== i), 'Removed “' + s[2] + '”.') }; }),
+      routeD: pins.length ? 'M' + pins.map((p) => p.x + ' ' + p.y).join(' L') : '', pins,
+      askText: st.ask || '', setAsk: (e) => this.setState({ ask: e.target.value }),
+      sendAsk: () => { if (/slow|later|relax/.test(txt)) apply(0); else if (/veg|lunch|cheap/.test(txt)) apply(1); else apply(2); this.setState({ ask: '' }); },
+      asks: ASK.map((label, k) => ({ label, pick: () => apply(k) })),
+      hasReply: !!st.reply, reply: st.reply || '',
+      bookNote: di === 2 ? 'Pena Palace needs a timed ticket' : di === 3 ? 'Train seats are booked' : 'No tickets needed today',
+      drawerOpen: !!st.drawer && !!sel, closeDrawer: () => this.setState({ drawer: false }),
+      sel: sel ? { name: sel.s[2], note: sel.s[3], t: sel.s[0], cost: sel.s[4] ? fmtE(sel.s[4]) : 'Free', kl: KIND[sel.s[1]][0], tc: KIND[sel.s[1]][1], tone: TONES[(st.sel || 0) % 5] } : { name: '', note: '', t: '', cost: '', kl: '', tc: '', tone: '' },
+      alts: [['Monserrate Palace', 'Gardens, quieter · €10 each', '#cbd9c2'], ['Moorish Castle walls', 'Views, 1 h · €8 each', '#d9cfb8']].map(([name, meta, tone]) => ({ name, meta, tone, pick: () => { const ns = stops.map((x, j) => (j === st.sel ? { s: [x.s[0], 'see', name, meta, parseInt(meta.replace(/\D/g, '')) * 4, x.s[5], x.s[6], x.s[7]], ch: 'Swapped' } : x)); setStops(ns, 'Swapped to ' + name + '.'); this.setState({ drawer: false }); } }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

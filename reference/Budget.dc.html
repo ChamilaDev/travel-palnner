@@ -1,0 +1,151 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark — Budget & bookings</title>
+
+<link rel="stylesheet" href="./postmark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pm" style="min-height: 1300px; position: relative; overflow: hidden">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)"><div class="wrap nav" style="max-width: 1440px; gap: 16px">
+<a href="Main.dc.html" class="logo" aria-label="Postmark home"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="15" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1"></circle><path d="M12 15.5l2.2 2.2 4.3-5" fill="none" stroke="#e5542a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 9c2.5-2 5-2 7.5 0s5 2 7.5 0M22 15c2.5-2 5-2 7.5 0s5 2 7.5 0M22 21c2.5-2 5-2 7.5 0s5 2 7.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Postmark</a>
+
+<span style="width: 1px; height: 26px; background: var(--line); margin: 0 4px"></span>
+<a href="Trips.dc.html" class="row" style="gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line)"><span class="stamp" style="padding: 4px; width: 34px; height: 34px; filter: none; background: var(--sun)"><span style="display: block; width: 100%; height: 100%; background: #c99a2e; border-radius: 2px"></span></span><span class="col" style="line-height: 1.2"><b class="sm">Portugal, slowly</b><span class="xs t3">14–19 Mar 2027 · 4 friends</span></span><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<nav class="row hide-m" style="gap: 2px; margin-left: 8px" aria-label="Trip"><a href="Planner.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 16h6.5a3.5 3.5 0 0 0 0-7h-1"></path></svg>Itinerary</a><a href="Budget.dc.html" class="nl on"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M16 14h.01"></path></svg>Budget</a><a href="Group.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Together<span class="tag tg-o" style="height: 18px; padding: 0 6px">3</span></a></nav>
+<span class="grow"></span>
+<span class="row hide-m" style="margin-right: 4px"><span class="av" style="width: 32px; height: 32px; background: #f2c94c; color: #13212c">NP</span><span class="av" style="width: 32px; height: 32px; background: #2442c9; color: #fff; margin-left: -8px">IW</span><span class="av" style="width: 32px; height: 32px; background: #e5542a; color: #fff; margin-left: -8px">ML</span><span class="av" style="width: 32px; height: 32px; background: #2f6e4f; color: #fff; margin-left: -8px">TB</span></span>
+<a href="Group.dc.html" class="btn btn-o sm"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>Share</a>
+<a href="Trips.dc.html" class="icb" aria-label="My trips"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+</div></header>
+
+<main>
+<div class="wrap" style="max-width: 1440px; padding-top: 28px; padding-bottom: 60px">
+<div class="row sp wr up a1" style="gap: 14px; align-items: flex-end"><div class="col" style="gap: 4px"><span class="kicker">Budget &amp; bookings</span><h1 class="d2">What it all costs</h1></div><div class="row" style="gap: 10px"><span class="seg" role="group" aria-label="Currency"><button type="button" class="{{eurCls}}" onClick="{{setEur}}">€ Euro</button><button type="button" class="{{lkrCls}}" onClick="{{setLkr}}">Rs Rupee</button></span><button type="button" class="btn btn-o sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14"></path></svg>Export</button></div></div>
+
+<div class="g-m1 up a2" style="display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); gap: 18px; margin-top: 22px">
+<section class="card" style="padding: 24px 26px">
+<div class="row sp wr" style="gap: 14px; align-items: flex-end"><div class="col"><span class="sm t3">Trip total, 4 people</span><span class="serif" style="font-size: 64px; line-height: .95">{{total}}</span></div><div class="col" style="align-items: flex-end"><span class="sm t3">Each</span><span class="serif" style="font-size: 38px; line-height: 1">{{each}}</span><span class="xs" style="color: var(--green); font-weight: 600">{{under}} under your {{cap}} budget</span></div></div>
+<div class="row" style="height: 18px; border-radius: 9px; overflow: hidden; margin-top: 22px; gap: 2px">
+<sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><span title="{{c.name}}" style="height: 100%; width: {{c.w}}; background: {{c.c}}; transform-origin: left; animation: pm-grow 1s both; animation-delay: {{c.d}}"></span></sc-for><span style="flex: 1; height: 100%; background: repeating-linear-gradient(135deg, var(--sunken) 0 4px, var(--hover) 4px 8px)"></span></div>
+<div style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px 20px; margin-top: 18px" class="g-m1"><sc-for list="{{cats}}" as="c" hint-placeholder-count="6"><div class="row" style="gap: 10px"><span style="width: 12px; height: 12px; border-radius: 3px; background: {{c.c}}; flex: none"></span><span class="col grow"><span class="sm">{{c.name}}</span><b class="num">{{c.v}}</b></span><span class="xs t3 num">{{c.pct}}</span></div></sc-for></div>
+</section>
+<section class="card col" style="padding: 22px 24px; gap: 14px">
+<div class="row sp"><b class="h2">Settle up</b><span class="tag tg-n">{{openN}} open</span></div>
+<p class="sm t2">Paid so far: <b style="color: var(--ink)">{{paid}}</b>. Fair share is <b style="color: var(--ink)">{{share}}</b> each.</p>
+<div class="col" style="gap: 10px"><sc-for list="{{debts}}" as="x" hint-placeholder-count="3"><div class="row" style="gap: 10px; padding: 10px 12px; border-radius: 14px; background: {{x.bg}}; transition: background .3s"><span class="av" style="width: 32px; height: 32px; background: {{x.fb}}; color: {{x.ff}}">{{x.from}}</span><span style="color: var(--ink-3)"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></span><span class="av" style="width: 32px; height: 32px; background: #f2c94c; color: #13212c">NP</span><span class="col grow"><span class="sm"><b>{{x.name}}</b> owes Nadia</span><b class="num">{{x.amt}}</b></span><sc-if value="{{x.open}}" hint-placeholder-val="{{ true }}"><button type="button" class="btn btn-k sm" onClick="{{x.settle}}">Mark paid</button></sc-if><sc-if value="{{x.done}}" hint-placeholder-val="{{ false }}"><span class="tag tg-g" style="animation: pm-pop2 .3s both"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Settled</span></sc-if></div></sc-for></div>
+<div class="row xs t3" style="gap: 8px; margin-top: auto"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"></path></svg>Postmark never moves money. Pay each other however you like.</div>
+</section>
+</div>
+
+<section class="card up a3" style="margin-top: 18px; overflow: hidden">
+<div class="row sp wr" style="gap: 12px; padding: 16px 22px; border-bottom: 1px solid var(--line)"><div class="row" style="gap: 12px"><b class="h2">Bookings</b><span class="sm t3">{{bookedN}} of 9 booked · {{toBookV}} still to book</span></div><div class="row wr" style="gap: 6px"><sc-for list="{{filters}}" as="f" hint-placeholder-count="3"><button type="button" class="{{f.cls}}" style="height: 32px; font-size: 13px" onClick="{{f.pick}}">{{f.label}}</button></sc-for></div></div>
+<div style="overflow-x: auto"><table class="t">
+<thead><tr><th scope="col" style="width: 34%">What</th><th scope="col" style="width: 16%">When</th><th scope="col" style="width: 14%">Paid by</th><th scope="col" style="width: 14%">Cost</th><th scope="col" style="width: 22%">Status</th></tr></thead>
+<tbody><sc-for list="{{rows}}" as="r" hint-placeholder-count="9"><tr>
+<th scope="row"><span class="row" style="gap: 12px"><span style="width: 34px; height: 34px; border-radius: 10px; background: var(--bg); display: grid; place-items: center; color: var(--ink-2); flex: none; font-family: 'IBM Plex Mono', monospace; font-size: 9px; font-weight: 500">{{r.mark}}</span><span class="col"><b class="sm">{{r.what}}</b><span class="xs t3">{{r.detail}}</span></span></span></th>
+<td class="sm t2">{{r.when}}</td><td class="sm">{{r.by}}</td><td class="sm num" style="font-weight: 600">{{r.cost}}</td>
+<td><sc-if value="{{r.isBooked}}" hint-placeholder-val="{{ true }}"><span class="tag tg-g"><svg class="i s12" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>Booked</span></sc-if><sc-if value="{{r.isTodo}}" hint-placeholder-val="{{ false }}"><span class="row" style="gap: 8px"><span class="tag tg-o">To book</span><button type="button" class="btn btn-o sm" onClick="{{r.book}}">Book now</button></span></sc-if></td>
+</tr></sc-for></tbody></table></div>
+<div class="row sp wr sm t2" style="gap: 12px; padding: 14px 22px; border-top: 1px solid var(--line); background: var(--bg)"><span>Food and local transport are estimates: {{foodEst}} for food at €45 a day each, {{localEst}} for metro, trams and buses.</span><span class="xs t3">{{rateNote}}</span></div>
+</section>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1300}}'>
+const TRIP = { name: 'Portugal, slowly', dates: '14–19 Mar 2027', people: 4 };
+const PEOPLE = [['Nadia', 'NP', '#f2c94c', '#13212c'], ['Isuru', 'IW', '#2442c9', '#fff'], ['Mei', 'ML', '#e5542a', '#fff'], ['Tom', 'TB', '#2f6e4f', '#fff']];
+const KIND = { fly: ['Flight', 'tg-b'], stay: ['Stay', 'tg-g'], walk: ['Wander', 'tg-n'], see: ['Sight', 'tg-o'], food: ['Food', 'tg-s'], train: ['Train', 'tg-b'], view: ['Viewpoint', 'tg-o'], tour: ['Tour', 'tg-o'] };
+const DAYS = [
+  { n: 1, date: 'Sun 14 Mar', city: 'Lisbon', title: 'Land, then Alfama', wx: '19°', wxi: 'sun', walk: '4.2 km', cost: 96, stops: [
+    ['11:40', 'fly', 'Land at Lisbon airport', 'TP from Colombo via Doha', 0, 'Metro red line, 35 min', 120, 640],
+    ['13:30', 'stay', 'Check in at Casa do Largo', 'Alfama · 3 nights', 0, '8 min walk', 330, 470],
+    ['15:00', 'walk', 'Alfama lanes and Sé Cathedral', '2 h · steep, wear trainers', 0, '6 min walk', 380, 420],
+    ['17:40', 'view', 'Miradouro de Santa Luzia', 'Golden hour over the river', 0, '12 min walk', 450, 400],
+    ['19:30', 'food', 'Dinner and fado in Mouraria', 'Table for 4 at 19:30', 96, '', 410, 330]] },
+  { n: 2, date: 'Mon 15 Mar', city: 'Lisbon', title: 'Belém by the river', wx: '18°', wxi: 'cloud', walk: '7.8 km', cost: 168, stops: [
+    ['09:30', 'food', 'Custard tarts in Belém', 'Go early, the queue grows by 10', 12, 'Tram 15E, 25 min', 120, 470],
+    ['10:30', 'see', 'Jerónimos Monastery', '1 h 15 · book a 10:30 slot', 48, '10 min walk', 190, 430],
+    ['13:00', 'walk', 'Riverside walk to MAAT', '2.5 km along the Tagus', 0, 'Bus 728, 15 min', 290, 480],
+    ['16:00', 'walk', 'LX Factory', 'Bookshops and coffee', 28, 'Tram + walk, 30 min', 360, 400],
+    ['18:40', 'view', 'Sunset at Senhora do Monte', 'Highest viewpoint in the city', 0, '', 470, 300]] },
+  { n: 3, date: 'Tue 16 Mar', city: 'Sintra', title: 'Palaces in the hills', wx: '16°', wxi: 'cloud', walk: '9.1 km', cost: 188, stops: [
+    ['08:40', 'train', 'Train Rossio → Sintra', '40 min · €2.40 each way', 19, 'Bus 434, 20 min', 140, 500],
+    ['10:00', 'see', 'Pena Palace', 'Timed entry 10:00 · 2 h', 80, '25 min walk downhill', 300, 280],
+    ['13:00', 'food', 'Lunch in Sintra village', 'Try the travesseiros', 64, '8 min walk', 250, 420],
+    ['14:30', 'see', 'Quinta da Regaleira', 'The initiation well · 1 h 30', 60, 'Train back, 40 min', 420, 380],
+    ['19:30', 'food', 'Dinner back in Alfama', 'Easy night', 0, '', 520, 460]] },
+  { n: 4, date: 'Wed 17 Mar', city: 'Porto', title: 'North by train', wx: '15°', wxi: 'umbrella', walk: '3.6 km', cost: 152, stops: [
+    ['10:09', 'train', 'Alfa Pendular to Porto', '2 h 50 · seats 34–37, coach 5', 132, 'Metro D, 12 min', 160, 520],
+    ['13:30', 'stay', 'Check in by the Ribeira', '2 nights · river view', 0, '5 min walk', 300, 470],
+    ['15:30', 'see', 'São Bento station tiles', '20 min · free', 0, '15 min walk', 330, 340],
+    ['18:10', 'view', 'Sunset on Dom Luís I Bridge', 'Top deck, bring a jacket', 0, '10 min walk', 430, 420],
+    ['20:00', 'food', 'Francesinha supper', 'Hearty, share one', 20, '', 500, 330]] },
+  { n: 5, date: 'Thu 18 Mar', city: 'Porto', title: 'Port, tiles and the river', wx: '17°', wxi: 'sun', walk: '6.4 km', cost: 212, stops: [
+    ['10:00', 'walk', 'Bolhão market and Rua de Santa Catarina', 'Breakfast on the go', 24, '12 min walk', 200, 300],
+    ['12:00', 'tour', 'Six-bridges river cruise', '50 min · from the Ribeira', 72, 'Cross the bridge, 10 min', 300, 470],
+    ['15:00', 'tour', 'Port cellar tasting in Gaia', '3 ports each · 1 h', 88, '8 min walk uphill', 420, 520],
+    ['18:20', 'view', 'Jardim do Morro', 'Sunset over the old town', 0, 'Walk back, 15 min', 470, 410],
+    ['20:00', 'food', 'Last big dinner', 'Seafood rice for four', 28, '', 380, 360]] },
+  { n: 6, date: 'Fri 19 Mar', city: 'Porto', title: 'Slow morning, fly home', wx: '18°', wxi: 'sun', walk: '2.1 km', cost: 40, stops: [
+    ['10:30', 'food', 'Long breakfast in Cedofeita', 'No alarms today', 40, '10 min walk', 220, 360],
+    ['12:30', 'walk', 'Gift shopping: tins and tiles', 'Conservas for home', 0, 'Metro E, 30 min', 330, 410],
+    ['17:15', 'fly', 'Flight OPO → Colombo', 'Check-in closes 16:15', 0, '', 480, 520]] }
+];
+const fmtE = (n) => '€' + n.toLocaleString('en-US');
+const ICON = { fly: 'plane', stay: 'bed', walk: 'walk', see: 'camera', food: 'fork', train: 'train', view: 'sun', tour: 'compass' };
+const kflags = (k) => ({ k_fly: k === 'fly', k_stay: k === 'stay', k_walk: k === 'walk', k_see: k === 'see', k_food: k === 'food', k_train: k === 'train', k_view: k === 'view', k_tour: k === 'tour' });
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const lkr = !!st.lkr;
+    const RATE = 330;
+    const m = (e) => (lkr ? 'Rs ' + Math.round(e * RATE).toLocaleString('en-US') : fmtE(Math.round(e)));
+    const B = [
+      ['FLT', 'Flights, Colombo ⇄ Portugal', 'CMB → LIS · OPO → CMB · 4 seats', '14 & 19 Mar', 'Nadia', 3280, 1],
+      ['BED', 'Casa do Largo, Lisbon', '3 nights · 2 rooms', '14–17 Mar', 'Isuru', 540, 1],
+      ['BED', 'Ribeira flat, Porto', '2 nights · river view', '17–19 Mar', 'Mei', 380, 1],
+      ['RAIL', 'Alfa Pendular, Lisbon → Porto', '4 seats · coach 5', '17 Mar 10:09', 'Tom', 132, 1],
+      ['TIX', 'Pena Palace, timed entry', '4 × €20', '16 Mar 10:00', '—', 80, 0],
+      ['TIX', 'Quinta da Regaleira', '4 × €15', '16 Mar 14:30', '—', 60, 0],
+      ['TIX', 'Jerónimos Monastery', '4 × €12', '15 Mar 10:30', '—', 48, 0],
+      ['BOAT', 'Six-bridges river cruise', '4 × €18', '18 Mar 12:00', '—', 72, 0],
+      ['TIX', 'Port cellar tasting', '4 × €22', '18 Mar 15:00', '—', 88, 0]
+    ];
+    const bk = st.bk || {};
+    const isB = (i) => B[i][6] === 1 || !!bk[i];
+    const C = [['Flights', 3280, '#13212c'], ['Stays', 920, '#2442c9'], ['Food (est.)', 1080, '#f3c24a'], ['Activities', 348, '#e5542a'], ['Trains', 151, '#6fa8a0'], ['Local transport', 120, '#9aa39f']];
+    const total = 5899, cap = 6400;
+    const D = [['Isuru', 'IW', 543, '#2442c9', '#fff'], ['Mei', 'ML', 703, '#e5542a', '#fff'], ['Tom', 'TB', 951, '#2f6e4f', '#fff']];
+    const sd = st.sd || {};
+    const F = ['All', 'Booked', 'To book'];
+    const f = st.f ?? 0;
+    const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); };
+    const toBook = B.reduce((s, b, i) => s + (isB(i) ? 0 : b[5]), 0);
+    return {
+      eurCls: lkr ? '' : 'on', lkrCls: lkr ? 'on' : '', setEur: () => this.setState({ lkr: false }), setLkr: () => this.setState({ lkr: true }),
+      total: m(total), each: m(total / 4), under: m((cap - total) / 4), cap: m(cap / 4),
+      cats: C.map(([name, v, c], i) => ({ name, v: m(v), c, w: (v / cap * 100).toFixed(1) + '%', pct: Math.round(v / total * 100) + '%', d: (i * 0.08).toFixed(2) + 's' })),
+      paid: m(4332), share: m(1083), openN: D.filter((_, i) => !sd[i]).length,
+      debts: D.map(([name, from, amt, fb, ff], i) => ({ name, from, amt: m(amt), fb, ff, open: !sd[i], done: !!sd[i], bg: sd[i] ? 'var(--green-soft)' : 'var(--bg)', settle: () => { this.setState({ sd: { ...sd, [i]: true } }); toast(name + ' is all square'); } })),
+      bookedN: B.filter((_, i) => isB(i)).length, toBookV: m(toBook),
+      filters: F.map((label, i) => ({ label, cls: 'chip' + (i === f ? ' on' : ''), pick: () => this.setState({ f: i }) })),
+      rows: B.map((b, i) => ({ b, i })).filter(({ i }) => f === 0 || (f === 1 ? isB(i) : !isB(i))).map(({ b, i }) => ({ mark: b[0], what: b[1], detail: b[2], when: b[3], by: bk[i] ? 'Nadia' : b[4], cost: m(b[5]), isBooked: isB(i), isTodo: !isB(i), book: () => { this.setState({ bk: { ...bk, [i]: true } }); toast(b[1] + ' booked · tickets saved to everyone’s phone'); } })),
+      foodEst: m(1080), localEst: m(120), rateNote: lkr ? 'Approx. rate €1 = Rs 330' : 'Prices in euros',
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

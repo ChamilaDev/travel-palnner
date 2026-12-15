@@ -1,0 +1,102 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark — Phone · Next stop</title>
+
+<link rel="stylesheet" href="./postmark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pm" style="width: 390px; height: 844px; position: relative; overflow: hidden; display: flex; flex-direction: column">
+<div style="position: relative; height: 380px; flex: none; background: #dfe6dc; overflow: hidden">
+<svg viewBox="0 0 390 380" width="390" height="380" role="img" aria-label="Walking route from the bus stop to Pena Palace" style="position: absolute; inset: 0">
+<path d="M0 300 C 80 280, 140 330, 390 290 L390 380 L0 380z" fill="#cfdfc0"></path><path d="M220 0 C 260 80, 330 120, 390 140 L390 0z" fill="#cfdfc0"></path>
+<g fill="none" stroke="#f6f7f2" stroke-width="9" stroke-linecap="round"><path d="M-10 250 C 80 230, 160 260, 400 200"></path><path d="M120 -10 C 140 100, 100 200, 140 400"></path></g>
+<path d="M70 300 C 110 260, 120 220, 160 200 S 240 150, 270 110 S 300 70, 320 60" fill="none" stroke="#2442c9" stroke-width="5" stroke-linecap="round" stroke-dasharray="10 8" style="animation: pm-dash 1.3s linear infinite"></path>
+<circle cx="320" cy="60" r="24" fill="#e5542a" opacity=".25" style="transform-origin: 320px 60px; animation: pm-ping 1.8s ease-out infinite"></circle><circle cx="320" cy="60" r="11" fill="#e5542a" stroke="#fbfbf7" stroke-width="3"></circle>
+<g style="offset-path: path('M70 300 C 110 260, 120 220, 160 200 S 240 150, 270 110 S 300 70, 320 60'); animation: pm-route 10s ease-in-out infinite alternate; offset-rotate: 0deg"><circle r="13" fill="#2442c9" opacity=".2"></circle><circle r="7" fill="#2442c9" stroke="#fff" stroke-width="2.5"></circle></g>
+<text x="240" y="44" font-family="Schibsted Grotesk" font-size="12" font-weight="700" fill="#13212c">Pena Palace</text><text x="28" y="326" font-family="Schibsted Grotesk" font-size="11" fill="#3b4954">Bus 434 stop</text>
+</svg>
+<div class="row" style="position: absolute; top: 18px; left: 16px; right: 16px; gap: 8px"><a href="PToday.dc.html" class="icb" aria-label="Back to today" style="background: var(--surface); box-shadow: var(--pop)"><svg class="i s18" viewBox="0 0 24 24" aria-hidden="true"><path d="M15 6l-6 6 6 6"></path></svg></a><span class="grow"></span><span class="row xs" style="gap: 6px; height: 34px; padding: 0 12px; border-radius: 999px; background: var(--surface); box-shadow: var(--pop); font-weight: 600"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M13 4a1.5 1.5 0 1 0 0-3 1.5 1.5 0 0 0 0 3zM7 22l3-7 2 2v5M10 11l1-4 3 2 3 1M9 7l-3 3v3"></path></svg>{{walkLeft}} min · 1.4 km uphill</span></div>
+</div>
+<div class="col" style="flex: 1; margin-top: -24px; border-radius: 24px 24px 0 0; background: var(--surface); position: relative; padding: 10px 20px 0; gap: 12px; overflow: hidden; box-shadow: 0 -10px 30px rgba(19,33,44,.1)">
+<span style="width: 40px; height: 5px; border-radius: 3px; background: var(--line-2); align-self: center"></span>
+<div class="row sp" style="align-items: flex-start"><div class="col"><span class="tag tg-o" style="align-self: flex-start">Stop 2 of 5</span><h1 class="serif" style="font-size: 34px; line-height: 1.05; margin-top: 6px">Pena Palace</h1><span class="xs t3">Timed entry 10:00 · open till 18:30</span></div><a href="PWallet.dc.html" class="btn btn-k sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"></path></svg>Ticket</a></div>
+<ol style="list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column"><sc-for list="{{steps}}" as="s" hint-placeholder-count="4"><li class="row" style="gap: 12px; padding: 8px 0; border-bottom: 1px dashed var(--line-2)"><span style="width: 24px; height: 24px; border-radius: 50%; background: {{s.bg}}; color: {{s.fg}}; display: grid; place-items: center; font-size: 11px; font-weight: 700; flex: none">{{s.n}}</span><span class="sm grow" style="font-weight: {{s.fw}}">{{s.t}}</span><span class="xs t3">{{s.d}}</span></li></sc-for></ol>
+<div class="row" style="gap: 10px; padding: 10px 12px; border-radius: 14px; background: var(--bg)"><span class="av" style="width: 28px; height: 28px; background: #e5542a; color: #fff; font-size: 9px">ML</span><span class="xs t2">“Park trail after? The palace gets busy by noon.”</span></div>
+</div>
+<nav class="row" style="height: 84px; padding: 0 18px 18px; border-top: 1px solid var(--line); background: var(--surface); justify-content: space-around; flex: none" aria-label="App">
+<a href="PToday.dc.html" class="col" style="align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--ink-3); padding-top: 10px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 3v4M16 3v4"></path></svg>Today</a>
+<a href="PStop.dc.html" class="col" style="align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--blue); padding-top: 10px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M1 6v16l7-4 8 4 7-4V2l-7 4-8-4zM8 2v16M16 6v16"></path></svg>Map</a>
+<a href="PWallet.dc.html" class="col" style="align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--ink-3); padding-top: 10px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 9a3 3 0 0 1 0 6v3a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2v-3a3 3 0 0 1 0-6V6a2 2 0 0 0-2-2H4a2 2 0 0 0-2 2zM13 5v2M13 17v2M13 11v2"></path></svg>Tickets</a>
+<a href="Group.dc.html" class="col" style="align-items: center; gap: 3px; font-size: 11px; font-weight: 600; color: var(--ink-3); padding-top: 10px"><svg class="i s22" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Group</a>
+</nav>
+
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":390,"height":844}}'>
+const TRIP = { name: 'Portugal, slowly', dates: '14–19 Mar 2027', people: 4 };
+const PEOPLE = [['Nadia', 'NP', '#f2c94c', '#13212c'], ['Isuru', 'IW', '#2442c9', '#fff'], ['Mei', 'ML', '#e5542a', '#fff'], ['Tom', 'TB', '#2f6e4f', '#fff']];
+const KIND = { fly: ['Flight', 'tg-b'], stay: ['Stay', 'tg-g'], walk: ['Wander', 'tg-n'], see: ['Sight', 'tg-o'], food: ['Food', 'tg-s'], train: ['Train', 'tg-b'], view: ['Viewpoint', 'tg-o'], tour: ['Tour', 'tg-o'] };
+const DAYS = [
+  { n: 1, date: 'Sun 14 Mar', city: 'Lisbon', title: 'Land, then Alfama', wx: '19°', wxi: 'sun', walk: '4.2 km', cost: 96, stops: [
+    ['11:40', 'fly', 'Land at Lisbon airport', 'TP from Colombo via Doha', 0, 'Metro red line, 35 min', 120, 640],
+    ['13:30', 'stay', 'Check in at Casa do Largo', 'Alfama · 3 nights', 0, '8 min walk', 330, 470],
+    ['15:00', 'walk', 'Alfama lanes and Sé Cathedral', '2 h · steep, wear trainers', 0, '6 min walk', 380, 420],
+    ['17:40', 'view', 'Miradouro de Santa Luzia', 'Golden hour over the river', 0, '12 min walk', 450, 400],
+    ['19:30', 'food', 'Dinner and fado in Mouraria', 'Table for 4 at 19:30', 96, '', 410, 330]] },
+  { n: 2, date: 'Mon 15 Mar', city: 'Lisbon', title: 'Belém by the river', wx: '18°', wxi: 'cloud', walk: '7.8 km', cost: 168, stops: [
+    ['09:30', 'food', 'Custard tarts in Belém', 'Go early, the queue grows by 10', 12, 'Tram 15E, 25 min', 120, 470],
+    ['10:30', 'see', 'Jerónimos Monastery', '1 h 15 · book a 10:30 slot', 48, '10 min walk', 190, 430],
+    ['13:00', 'walk', 'Riverside walk to MAAT', '2.5 km along the Tagus', 0, 'Bus 728, 15 min', 290, 480],
+    ['16:00', 'walk', 'LX Factory', 'Bookshops and coffee', 28, 'Tram + walk, 30 min', 360, 400],
+    ['18:40', 'view', 'Sunset at Senhora do Monte', 'Highest viewpoint in the city', 0, '', 470, 300]] },
+  { n: 3, date: 'Tue 16 Mar', city: 'Sintra', title: 'Palaces in the hills', wx: '16°', wxi: 'cloud', walk: '9.1 km', cost: 188, stops: [
+    ['08:40', 'train', 'Train Rossio → Sintra', '40 min · €2.40 each way', 19, 'Bus 434, 20 min', 140, 500],
+    ['10:00', 'see', 'Pena Palace', 'Timed entry 10:00 · 2 h', 80, '25 min walk downhill', 300, 280],
+    ['13:00', 'food', 'Lunch in Sintra village', 'Try the travesseiros', 64, '8 min walk', 250, 420],
+    ['14:30', 'see', 'Quinta da Regaleira', 'The initiation well · 1 h 30', 60, 'Train back, 40 min', 420, 380],
+    ['19:30', 'food', 'Dinner back in Alfama', 'Easy night', 0, '', 520, 460]] },
+  { n: 4, date: 'Wed 17 Mar', city: 'Porto', title: 'North by train', wx: '15°', wxi: 'umbrella', walk: '3.6 km', cost: 152, stops: [
+    ['10:09', 'train', 'Alfa Pendular to Porto', '2 h 50 · seats 34–37, coach 5', 132, 'Metro D, 12 min', 160, 520],
+    ['13:30', 'stay', 'Check in by the Ribeira', '2 nights · river view', 0, '5 min walk', 300, 470],
+    ['15:30', 'see', 'São Bento station tiles', '20 min · free', 0, '15 min walk', 330, 340],
+    ['18:10', 'view', 'Sunset on Dom Luís I Bridge', 'Top deck, bring a jacket', 0, '10 min walk', 430, 420],
+    ['20:00', 'food', 'Francesinha supper', 'Hearty, share one', 20, '', 500, 330]] },
+  { n: 5, date: 'Thu 18 Mar', city: 'Porto', title: 'Port, tiles and the river', wx: '17°', wxi: 'sun', walk: '6.4 km', cost: 212, stops: [
+    ['10:00', 'walk', 'Bolhão market and Rua de Santa Catarina', 'Breakfast on the go', 24, '12 min walk', 200, 300],
+    ['12:00', 'tour', 'Six-bridges river cruise', '50 min · from the Ribeira', 72, 'Cross the bridge, 10 min', 300, 470],
+    ['15:00', 'tour', 'Port cellar tasting in Gaia', '3 ports each · 1 h', 88, '8 min walk uphill', 420, 520],
+    ['18:20', 'view', 'Jardim do Morro', 'Sunset over the old town', 0, 'Walk back, 15 min', 470, 410],
+    ['20:00', 'food', 'Last big dinner', 'Seafood rice for four', 28, '', 380, 360]] },
+  { n: 6, date: 'Fri 19 Mar', city: 'Porto', title: 'Slow morning, fly home', wx: '18°', wxi: 'sun', walk: '2.1 km', cost: 40, stops: [
+    ['10:30', 'food', 'Long breakfast in Cedofeita', 'No alarms today', 40, '10 min walk', 220, 360],
+    ['12:30', 'walk', 'Gift shopping: tins and tiles', 'Conservas for home', 0, 'Metro E, 30 min', 330, 410],
+    ['17:15', 'fly', 'Flight OPO → Colombo', 'Check-in closes 16:15', 0, '', 480, 520]] }
+];
+const fmtE = (n) => '€' + n.toLocaleString('en-US');
+const ICON = { fly: 'plane', stay: 'bed', walk: 'walk', see: 'camera', food: 'fork', train: 'train', view: 'sun', tour: 'compass' };
+const kflags = (k) => ({ k_fly: k === 'fly', k_stay: k === 'stay', k_walk: k === 'walk', k_see: k === 'see', k_food: k === 'food', k_train: k === 'train', k_view: k === 'view', k_tour: k === 'tour' });
+class Component extends DCLogic {
+  componentDidMount() { this._t = setInterval(() => this.setState({ k: ((this.state && this.state.k) || 0) + 1 }), 4000); }
+  componentWillUnmount() { clearInterval(this._t); }
+  renderVals() {
+    const st = this.state || {};
+    const k = (st.k || 0) % 4;
+    const S = [['Leave the bus at Pena stop', '0 m'], ['Up the cobbled path past the gate', '450 m'], ['Left at the fork, follow the palace signs', '700 m'], ['Entrance on your right, show the QR', '250 m']];
+    return {
+      walkLeft: [25, 18, 9, 3][k],
+      steps: S.map(([t, d], i) => ({ n: i + 1, t, d, bg: i === k ? 'var(--blue)' : i < k ? 'var(--green)' : 'var(--sunken)', fg: i <= k ? '#fff' : 'var(--ink-2)', fw: i === k ? 700 : 500 }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark — Plan together</title>
+
+<link rel="stylesheet" href="./postmark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pm" style="min-height: 1850px; position: relative; overflow: hidden">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)"><div class="wrap nav" style="max-width: 1440px; gap: 16px">
+<a href="Main.dc.html" class="logo" aria-label="Postmark home"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="15" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1"></circle><path d="M12 15.5l2.2 2.2 4.3-5" fill="none" stroke="#e5542a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 9c2.5-2 5-2 7.5 0s5 2 7.5 0M22 15c2.5-2 5-2 7.5 0s5 2 7.5 0M22 21c2.5-2 5-2 7.5 0s5 2 7.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Postmark</a>
+
+<span style="width: 1px; height: 26px; background: var(--line); margin: 0 4px"></span>
+<a href="Trips.dc.html" class="row" style="gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line)"><span class="stamp" style="padding: 4px; width: 34px; height: 34px; filter: none; background: var(--sun)"><span style="display: block; width: 100%; height: 100%; background: #c99a2e; border-radius: 2px"></span></span><span class="col" style="line-height: 1.2"><b class="sm">Portugal, slowly</b><span class="xs t3">14–19 Mar 2027 · 4 friends</span></span><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<nav class="row hide-m" style="gap: 2px; margin-left: 8px" aria-label="Trip"><a href="Planner.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 16h6.5a3.5 3.5 0 0 0 0-7h-1"></path></svg>Itinerary</a><a href="Budget.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M16 14h.01"></path></svg>Budget</a><a href="Group.dc.html" class="nl on"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Together<span class="tag tg-o" style="height: 18px; padding: 0 6px">3</span></a></nav>
+<span class="grow"></span>
+<span class="row hide-m" style="margin-right: 4px"><span class="av" style="width: 32px; height: 32px; background: #f2c94c; color: #13212c">NP</span><span class="av" style="width: 32px; height: 32px; background: #2442c9; color: #fff; margin-left: -8px">IW</span><span class="av" style="width: 32px; height: 32px; background: #e5542a; color: #fff; margin-left: -8px">ML</span><span class="av" style="width: 32px; height: 32px; background: #2f6e4f; color: #fff; margin-left: -8px">TB</span></span>
+<a href="Group.dc.html" class="btn btn-o sm"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>Share</a>
+<a href="Trips.dc.html" class="icb" aria-label="My trips"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+</div></header>
+
+<main>
+<div class="wrap g-m1" style="max-width: 1440px; display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 28px; padding-top: 28px; padding-bottom: 60px; align-items: start">
+<div class="col" style="gap: 22px; min-width: 0">
+<div class="col up a1" style="gap: 4px"><span class="kicker">Together · 4 friends</span><h1 class="d2">Decide it as a group</h1><p class="t2" style="max-width: 560px">Votes settle the big questions. Anything the group wins goes straight into the plan.</p></div>
+
+<section class="col up a2" style="gap: 14px">
+<sc-for list="{{polls}}" as="p" hint-placeholder-count="3"><div class="card" style="padding: 20px 22px">
+<div class="row sp wr" style="gap: 10px"><div class="row" style="gap: 10px"><span class="tag {{p.tagC}}">{{p.status}}</span><span class="xs t3">Asked by {{p.by}} · {{p.when}}</span></div><span class="xs t3">{{p.votes}} of 4 voted</span></div>
+<b class="serif" style="font-size: 26px; line-height: 1.2; display: block; margin: 10px 0 14px">{{p.q}}</b>
+<div class="col" style="gap: 8px"><sc-for list="{{p.opts}}" as="o" hint-placeholder-count="2"><button type="button" onClick="{{o.vote}}" aria-pressed="{{o.mine}}" style="position: relative; display: flex; align-items: center; gap: 12px; padding: 0 14px; height: 54px; border-radius: 14px; border: 1.5px solid {{o.bd}}; background: var(--surface); overflow: hidden; cursor: {{o.cur}}; text-align: left">
+<span style="position: absolute; left: 0; top: 0; bottom: 0; width: {{o.w}}; background: {{o.fill}}; transition: width .6s cubic-bezier(.2,.8,.2,1)"></span>
+<span class="row grow" style="gap: 10px; position: relative"><b class="sm">{{o.label}}</b><span class="xs t3">{{o.meta}}</span></span>
+<span class="row" style="position: relative"><sc-for list="{{o.voters}}" as="v" hint-placeholder-count="2"><span class="av" style="width: 26px; height: 26px; font-size: 9px; margin-left: -6px; background: {{v.bg}}; color: {{v.fg}}">{{v.ini}}</span></sc-for></span>
+<b class="num sm" style="position: relative; width: 34px; text-align: right">{{o.pct}}</b>
+</button></sc-for></div>
+<sc-if value="{{p.result}}" hint-placeholder-val="{{ false }}"><div class="row sm" style="gap: 8px; margin-top: 12px; color: var(--green); font-weight: 600"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{p.resultText}}</div></sc-if>
+</div></sc-for>
+<button type="button" class="btn btn-o" style="align-self: flex-start"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Ask the group something</button>
+</section>
+
+<section class="col up a3" style="gap: 14px">
+<div class="row sp"><div class="col"><b class="h2">Ideas board</b><span class="sm t3">Things people found. Like them, or drop them into a day.</span></div><button type="button" class="btn btn-k sm"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg>Add an idea</button></div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px">
+<sc-for list="{{ideas}}" as="i" hint-placeholder-count="6"><div class="stamp lift" style="transform: rotate({{i.r}}); --r: {{i.r}}">
+<div class="ph" style="aspect-ratio: 4 / 3; --tone: {{i.tone}}"><span class="cap">img · {{i.cap}}</span></div>
+<div class="col" style="gap: 6px; padding: 10px 4px 2px"><b class="serif" style="font-size: 22px; line-height: 1.1">{{i.name}}</b><span class="xs t2">“{{i.note}}”</span>
+<div class="row sp" style="margin-top: 4px"><span class="row xs" style="gap: 6px"><span class="av" style="width: 22px; height: 22px; font-size: 8px; border: 0; background: {{i.bg}}; color: {{i.fg}}">{{i.ini}}</span>{{i.who}}</span>
+<span class="row" style="gap: 4px"><button type="button" class="btn btn-t sm" style="height: 30px; padding: 0 9px; color: {{i.likeC}}" onClick="{{i.like}}" aria-pressed="{{i.liked}}"><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21l7.8-7.5 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>{{i.likes}}</button><button type="button" class="btn btn-o sm" style="height: 30px; padding: 0 10px" onClick="{{i.add}}">{{i.addLabel}}</button></span></div></div>
+</div></sc-for>
+</div>
+</section>
+</div>
+
+<aside class="col up a2" style="gap: 16px">
+<div class="card" style="padding: 18px 20px"><b class="h3">Who’s coming</b>
+<div class="col" style="gap: 12px; margin-top: 14px"><sc-for list="{{people}}" as="m" hint-placeholder-count="4"><div class="row" style="gap: 12px"><span class="av" style="width: 38px; height: 38px; background: {{m.bg}}; color: {{m.fg}}">{{m.ini}}</span><span class="col grow"><b class="sm">{{m.name}}</b><span class="xs t3">{{m.role}}</span></span><span class="xs" style="color: {{m.c}}; font-weight: 600">{{m.state}}</span></div></sc-for></div>
+<hr class="rule" style="margin: 16px 0">
+<label class="col" style="gap: 6px"><span class="xs t3">Invite with a link</span><span class="row" style="gap: 6px"><input class="inp mono" style="height: 40px; font-size: 12px; text-transform: none; letter-spacing: 0" value="postmark.app/j/portugal-slowly-7Q2" readonly aria-label="Invite link"><button type="button" class="btn btn-k sm" style="height: 40px" onClick="{{copy}}">{{copyLabel}}</button></span></label>
+</div>
+<div class="card" style="padding: 18px 20px"><b class="h3">Lately</b>
+<ol style="list-style: none; margin: 14px 0 0; padding: 0; display: flex; flex-direction: column; gap: 14px"><sc-for list="{{feed}}" as="f" hint-placeholder-count="5"><li class="row" style="gap: 12px; align-items: flex-start"><span class="av" style="width: 28px; height: 28px; font-size: 9px; background: {{f.bg}}; color: {{f.fg}}">{{f.ini}}</span><span class="col"><span class="sm">{{f.t}}</span><span class="xs t3">{{f.when}}</span></span></li></sc-for></ol>
+</div>
+</aside>
+</div>
+<sc-if value="{{toast}}" hint-placeholder-val="{{ false }}"><div class="toast" role="status"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M20 6L9 17l-5-5"></path></svg>{{toast}}</div></sc-if>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":1850}}'>
+const TRIP = { name: 'Portugal, slowly', dates: '14–19 Mar 2027', people: 4 };
+const PEOPLE = [['Nadia', 'NP', '#f2c94c', '#13212c'], ['Isuru', 'IW', '#2442c9', '#fff'], ['Mei', 'ML', '#e5542a', '#fff'], ['Tom', 'TB', '#2f6e4f', '#fff']];
+const KIND = { fly: ['Flight', 'tg-b'], stay: ['Stay', 'tg-g'], walk: ['Wander', 'tg-n'], see: ['Sight', 'tg-o'], food: ['Food', 'tg-s'], train: ['Train', 'tg-b'], view: ['Viewpoint', 'tg-o'], tour: ['Tour', 'tg-o'] };
+const DAYS = [
+  { n: 1, date: 'Sun 14 Mar', city: 'Lisbon', title: 'Land, then Alfama', wx: '19°', wxi: 'sun', walk: '4.2 km', cost: 96, stops: [
+    ['11:40', 'fly', 'Land at Lisbon airport', 'TP from Colombo via Doha', 0, 'Metro red line, 35 min', 120, 640],
+    ['13:30', 'stay', 'Check in at Casa do Largo', 'Alfama · 3 nights', 0, '8 min walk', 330, 470],
+    ['15:00', 'walk', 'Alfama lanes and Sé Cathedral', '2 h · steep, wear trainers', 0, '6 min walk', 380, 420],
+    ['17:40', 'view', 'Miradouro de Santa Luzia', 'Golden hour over the river', 0, '12 min walk', 450, 400],
+    ['19:30', 'food', 'Dinner and fado in Mouraria', 'Table for 4 at 19:30', 96, '', 410, 330]] },
+  { n: 2, date: 'Mon 15 Mar', city: 'Lisbon', title: 'Belém by the river', wx: '18°', wxi: 'cloud', walk: '7.8 km', cost: 168, stops: [
+    ['09:30', 'food', 'Custard tarts in Belém', 'Go early, the queue grows by 10', 12, 'Tram 15E, 25 min', 120, 470],
+    ['10:30', 'see', 'Jerónimos Monastery', '1 h 15 · book a 10:30 slot', 48, '10 min walk', 190, 430],
+    ['13:00', 'walk', 'Riverside walk to MAAT', '2.5 km along the Tagus', 0, 'Bus 728, 15 min', 290, 480],
+    ['16:00', 'walk', 'LX Factory', 'Bookshops and coffee', 28, 'Tram + walk, 30 min', 360, 400],
+    ['18:40', 'view', 'Sunset at Senhora do Monte', 'Highest viewpoint in the city', 0, '', 470, 300]] },
+  { n: 3, date: 'Tue 16 Mar', city: 'Sintra', title: 'Palaces in the hills', wx: '16°', wxi: 'cloud', walk: '9.1 km', cost: 188, stops: [
+    ['08:40', 'train', 'Train Rossio → Sintra', '40 min · €2.40 each way', 19, 'Bus 434, 20 min', 140, 500],
+    ['10:00', 'see', 'Pena Palace', 'Timed entry 10:00 · 2 h', 80, '25 min walk downhill', 300, 280],
+    ['13:00', 'food', 'Lunch in Sintra village', 'Try the travesseiros', 64, '8 min walk', 250, 420],
+    ['14:30', 'see', 'Quinta da Regaleira', 'The initiation well · 1 h 30', 60, 'Train back, 40 min', 420, 380],
+    ['19:30', 'food', 'Dinner back in Alfama', 'Easy night', 0, '', 520, 460]] },
+  { n: 4, date: 'Wed 17 Mar', city: 'Porto', title: 'North by train', wx: '15°', wxi: 'umbrella', walk: '3.6 km', cost: 152, stops: [
+    ['10:09', 'train', 'Alfa Pendular to Porto', '2 h 50 · seats 34–37, coach 5', 132, 'Metro D, 12 min', 160, 520],
+    ['13:30', 'stay', 'Check in by the Ribeira', '2 nights · river view', 0, '5 min walk', 300, 470],
+    ['15:30', 'see', 'São Bento station tiles', '20 min · free', 0, '15 min walk', 330, 340],
+    ['18:10', 'view', 'Sunset on Dom Luís I Bridge', 'Top deck, bring a jacket', 0, '10 min walk', 430, 420],
+    ['20:00', 'food', 'Francesinha supper', 'Hearty, share one', 20, '', 500, 330]] },
+  { n: 5, date: 'Thu 18 Mar', city: 'Porto', title: 'Port, tiles and the river', wx: '17°', wxi: 'sun', walk: '6.4 km', cost: 212, stops: [
+    ['10:00', 'walk', 'Bolhão market and Rua de Santa Catarina', 'Breakfast on the go', 24, '12 min walk', 200, 300],
+    ['12:00', 'tour', 'Six-bridges river cruise', '50 min · from the Ribeira', 72, 'Cross the bridge, 10 min', 300, 470],
+    ['15:00', 'tour', 'Port cellar tasting in Gaia', '3 ports each · 1 h', 88, '8 min walk uphill', 420, 520],
+    ['18:20', 'view', 'Jardim do Morro', 'Sunset over the old town', 0, 'Walk back, 15 min', 470, 410],
+    ['20:00', 'food', 'Last big dinner', 'Seafood rice for four', 28, '', 380, 360]] },
+  { n: 6, date: 'Fri 19 Mar', city: 'Porto', title: 'Slow morning, fly home', wx: '18°', wxi: 'sun', walk: '2.1 km', cost: 40, stops: [
+    ['10:30', 'food', 'Long breakfast in Cedofeita', 'No alarms today', 40, '10 min walk', 220, 360],
+    ['12:30', 'walk', 'Gift shopping: tins and tiles', 'Conservas for home', 0, 'Metro E, 30 min', 330, 410],
+    ['17:15', 'fly', 'Flight OPO → Colombo', 'Check-in closes 16:15', 0, '', 480, 520]] }
+];
+const fmtE = (n) => '€' + n.toLocaleString('en-US');
+const ICON = { fly: 'plane', stay: 'bed', walk: 'walk', see: 'camera', food: 'fork', train: 'train', view: 'sun', tour: 'compass' };
+const kflags = (k) => ({ k_fly: k === 'fly', k_stay: k === 'stay', k_walk: k === 'walk', k_see: k === 'see', k_food: k === 'food', k_train: k === 'train', k_view: k === 'view', k_tour: k === 'tour' });
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const PP = { Nadia: ['NP', '#f2c94c', '#13212c'], Isuru: ['IW', '#2442c9', '#fff'], Mei: ['ML', '#e5542a', '#fff'], Tom: ['TB', '#2f6e4f', '#fff'] };
+    const me = 'Isuru';
+    const my = st.my || {};
+    const POLLS = [
+      { q: 'Day 6: a Douro valley wine day, or a slow Porto morning?', by: 'Mei', when: 'yesterday', opts: [['Douro wine day', '€95 each · back by 19:00', ['Mei', 'Tom']], ['Slow Porto morning', 'Free · flight is at 17:15', ['Nadia']]], open: true },
+      { q: 'Fado night in Lisbon: first night or second?', by: 'Nadia', when: '2 days ago', opts: [['Sunday, after we land', 'We might be tired', ['Tom']], ['Monday, after Belém', 'Booked at 21:00', ['Nadia', 'Mei']]], open: true },
+      { q: 'Where should we stay in Porto?', by: 'Tom', when: 'last week', opts: [['Ribeira flat, river view', '€190 a night', ['Nadia', 'Mei', 'Tom', 'Isuru']], ['Boavista guesthouse', '€150 a night', []]], open: false }
+    ];
+    const I = [
+      ['Livraria in Porto', 'Queue early, the stairs are worth it', 'Mei', 'old bookshop staircase', '#d9cfb8', '-1.5deg', 5],
+      ['Cascais beach afternoon', '30 min by train, swim if it’s warm', 'Isuru', 'Cascais bay, fishing boats', '#c7d3d8', '1deg', 2],
+      ['Time Out market', 'Easy dinner when nobody can decide', 'Tom', 'busy food hall', '#e3d6b8', '-.5deg', 3],
+      ['Tile museum', 'Rainy day plan', 'Mei', 'blue azulejo tiles', '#cbd6e3', '1.4deg', 4],
+      ['Tram 28 at 8 am', 'Before the crowds', 'Nadia', 'yellow tram on a hill', '#d8c9a7', '-1deg', 1],
+      ['Surf lesson in Matosinhos', 'Tom insists', 'Tom', 'surfboards on sand', '#cfe0dc', '.8deg', 0]
+    ];
+    const lk = st.lk || {};
+    const added = st.added || {};
+    const toast = (t) => { this.setState({ toast: t }); clearTimeout(this._t); this._t = setTimeout(() => this.setState({ toast: '' }), 2200); };
+    const people = [['Nadia', 'Organiser · booked the flights', 'Going', 'var(--green)'], ['Isuru', 'You · can edit', 'Going', 'var(--green)'], ['Mei', 'Can edit', 'Going', 'var(--green)'], ['Tom', 'Can comment', 'Maybe day 6', 'var(--orange)']];
+    const feed = [['Tom', 'booked the train to Porto', '2 h ago'], ['Mei', 'commented on Pena Palace', '4 h ago'], ['Nadia', 'dropped the Moorish Castle from day 3', 'yesterday'], ['Isuru', 'asked for a slower day 5, and Postmark redrafted it', 'yesterday'], ['Nadia', 'invited the group', '3 days ago']];
+    return {
+      polls: POLLS.map((p, pi) => {
+        const opts = p.opts.map(([label, meta, voters], oi) => ({ label, meta, voters: voters.concat(p.open && my[pi] === oi ? [me] : []) }));
+        const votes = opts.reduce((s, o) => s + o.voters.length, 0);
+        const lead = opts.reduce((a, o, i) => (o.voters.length > opts[a].voters.length ? i : a), 0);
+        return { q: p.q, by: p.by, when: p.when, votes, status: p.open ? 'Open vote' : 'Decided', tagC: p.open ? 'tg-o' : 'tg-g', result: !p.open || votes === 4, resultText: !p.open ? 'Ribeira flat won 4–0 · booked by Mei' : (opts.filter((o) => o.voters.length === opts[lead].voters.length).length > 1 ? 'Tied 2–2 · ' + p.by + ' makes the call' : opts[lead].label + ' wins · added to the plan'),
+          opts: opts.map((o, oi) => ({ label: o.label, meta: o.meta, w: votes ? Math.round(o.voters.length / 4 * 100) + '%' : '0%', pct: o.voters.length, fill: oi === lead && votes ? 'var(--blue-soft)' : 'var(--sunken)', bd: p.open && my[pi] === oi ? 'var(--blue)' : 'var(--line)', mine: my[pi] === oi ? 'true' : 'false', cur: p.open ? 'pointer' : 'default',
+            voters: o.voters.map((n) => ({ ini: PP[n][0], bg: PP[n][1], fg: PP[n][2] })), vote: () => { if (p.open) this.setState({ my: { ...my, [pi]: oi } }); } })) };
+      }),
+      ideas: I.map(([name, note, who, cap, tone, r, likes], i) => ({ name, note, who, cap, tone, r, ini: PP[who][0], bg: PP[who][1], fg: PP[who][2], likes: likes + (lk[i] ? 1 : 0), liked: lk[i] ? 'true' : 'false', likeC: lk[i] ? 'var(--orange)' : 'var(--ink-2)', like: () => this.setState({ lk: { ...lk, [i]: !lk[i] } }), addLabel: added[i] ? 'In day 5' : 'Add to a day', add: () => { this.setState({ added: { ...added, [i]: true } }); toast(name + ' added to day 5'); } })),
+      people: people.map(([name, role, state, c]) => ({ name, role, state, c, ini: PP[name][0], bg: PP[name][1], fg: PP[name][2] })),
+      feed: feed.map(([n, t, when]) => ({ t: n + ' ' + t, when, ini: PP[n][0], bg: PP[n][1], fg: PP[n][2] })),
+      copyLabel: st.copied ? 'Copied' : 'Copy', copy: () => this.setState({ copied: true }),
+      toast: st.toast || ''
+    };
+  }
+}
+
+</script>
+</body>
+</html>

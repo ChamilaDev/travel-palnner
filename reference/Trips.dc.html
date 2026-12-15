@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Postmark — My trips</title>
+
+<link rel="stylesheet" href="./postmark.css">
+</head>
+<body>
+<x-dc>
+<helmet>
+<link href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;family=Schibsted+Grotesk:wght@400;500;600;700&amp;family=IBM+Plex+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+<style>body{margin:0}</style>
+</helmet>
+<div class="pm" style="min-height: 2050px; position: relative; overflow: hidden">
+<header style="background: var(--surface); border-bottom: 1px solid var(--line)"><div class="wrap nav" style="max-width: 1440px; gap: 16px">
+<a href="Main.dc.html" class="logo" aria-label="Postmark home"><svg width="40" height="30" viewBox="0 0 40 30" aria-hidden="true"><circle cx="15" cy="15" r="12.5" fill="none" stroke="currentColor" stroke-width="2"></circle><circle cx="15" cy="15" r="8.5" fill="none" stroke="currentColor" stroke-width="1"></circle><path d="M12 15.5l2.2 2.2 4.3-5" fill="none" stroke="#e5542a" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"></path><path d="M22 9c2.5-2 5-2 7.5 0s5 2 7.5 0M22 15c2.5-2 5-2 7.5 0s5 2 7.5 0M22 21c2.5-2 5-2 7.5 0s5 2 7.5 0" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"></path></svg>Postmark</a>
+
+<span style="width: 1px; height: 26px; background: var(--line); margin: 0 4px"></span>
+<a href="Trips.dc.html" class="row" style="gap: 10px; padding: 6px 12px 6px 6px; border-radius: 999px; border: 1px solid var(--line)"><span class="stamp" style="padding: 4px; width: 34px; height: 34px; filter: none; background: var(--sun)"><span style="display: block; width: 100%; height: 100%; background: #c99a2e; border-radius: 2px"></span></span><span class="col" style="line-height: 1.2"><b class="sm">Portugal, slowly</b><span class="xs t3">14–19 Mar 2027 · 4 friends</span></span><svg class="i s14" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"></path></svg></a>
+<nav class="row hide-m" style="gap: 2px; margin-left: 8px" aria-label="Trip"><a href="Planner.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 19a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM18 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6zM9 16h6.5a3.5 3.5 0 0 0 0-7h-1"></path></svg>Itinerary</a><a href="Budget.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18v13H3zM3 7l3-4h12l3 4M16 14h.01"></path></svg>Budget</a><a href="Group.dc.html" class="nl"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>Together<span class="tag tg-o" style="height: 18px; padding: 0 6px">3</span></a></nav>
+<span class="grow"></span>
+<span class="row hide-m" style="margin-right: 4px"><span class="av" style="width: 32px; height: 32px; background: #f2c94c; color: #13212c">NP</span><span class="av" style="width: 32px; height: 32px; background: #2442c9; color: #fff; margin-left: -8px">IW</span><span class="av" style="width: 32px; height: 32px; background: #e5542a; color: #fff; margin-left: -8px">ML</span><span class="av" style="width: 32px; height: 32px; background: #2f6e4f; color: #fff; margin-left: -8px">TB</span></span>
+<a href="Group.dc.html" class="btn btn-o sm"><svg class="i s15" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8M16 6l-4-4-4 4M12 2v13"></path></svg>Share</a>
+<a href="Trips.dc.html" class="icb" aria-label="My trips"><svg class="i s20" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 22a10 10 0 1 0 0-20 10 10 0 0 0 0 20zM2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg></a>
+</div></header>
+
+<main>
+<div class="wrap" style="max-width: 1360px; padding-top: 32px; padding-bottom: 72px">
+<div class="row sp wr up a1" style="gap: 14px; align-items: flex-end"><div class="col" style="gap: 4px"><span class="kicker">Your trips</span><h1 class="d2">Hello, Isuru. <span class="it t3">Where next?</span></h1></div><a href="Main.dc.html#plan" class="btn btn-k"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19l7-7 3 3-7 7zM18 13l-1.5-7.5L2 2l3.5 14.5L13 18zM2 2l7.6 7.6M11 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"></path></svg>Draft a new trip</a></div>
+
+<section class="g-m1 up a2" style="display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 40px; margin-top: 30px; align-items: center">
+<div style="perspective: 1600px">
+<button type="button" onClick="{{flip}}" aria-label="Turn the postcard over" style="display: block; width: 100%; aspect-ratio: 3 / 2; position: relative; border: 0; padding: 0; background: none; cursor: pointer; transform-style: preserve-3d; transition: transform .9s cubic-bezier(.2,.8,.2,1); transform: {{flipT}}">
+<span class="stamp" style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; display: block; padding: 12px; filter: drop-shadow(0 24px 30px rgba(19,33,44,.2))"><span class="ph" style="display: block; width: 100%; height: 100%; --tone: #d8c9a7"><span class="cap">img · Lisbon rooftops at golden hour</span><span class="serif it" style="position: absolute; left: 26px; top: 22px; font-size: 64px; line-height: 1; color: #fbfbf7; text-shadow: 0 2px 14px rgba(19,33,44,.35)">Greetings from<br>Portugal</span></span></span>
+<span style="position: absolute; inset: 0; backface-visibility: hidden; -webkit-backface-visibility: hidden; transform: rotateY(180deg); background: #fbf8f0; border-radius: 4px; box-shadow: 0 24px 30px rgba(19,33,44,.2); display: grid; grid-template-columns: 1.2fr 1fr; padding: 28px; gap: 24px; text-align: left">
+<span class="col" style="gap: 10px; border-right: 1.5px solid var(--line-2); padding-right: 22px"><span class="mono t3">Portugal, slowly · 14–19 Mar</span><span class="serif it" style="font-size: 24px; line-height: 1.35">Lisbon for three nights, palaces in Sintra, then the train north to Porto. Four of us, six days, no early alarms.</span><span class="sm t2" style="margin-top: auto">28 stops · €1,475 each · 4 of 9 booked</span></span>
+<span class="col" style="gap: 18px; position: relative"><span class="stamp" style="align-self: flex-end; width: 76px; height: 92px; padding: 6px; filter: none; background: var(--orange)"><span style="display: block; width: 100%; height: 100%; background: #f6c6b4; border-radius: 2px"></span></span><span class="postmark" style="right: 50px; top: 30px; width: 96px; height: 96px; color: var(--blue); font-size: 9px; transform: rotate(-10deg)"><span>Colombo<br><b style="font-size: 12px">15 XII 26</b></span></span><span style="height: 1.5px; background: var(--line-2); margin-top: 30px"></span><span style="height: 1.5px; background: var(--line-2)"></span><span style="height: 1.5px; background: var(--line-2)"></span></span>
+</span>
+</button>
+<p class="xs t3" style="text-align: center; margin-top: 14px">Tap the postcard to turn it over</p>
+</div>
+<div class="col" style="gap: 18px">
+<span class="tag tg-o" style="align-self: flex-start">Next trip</span>
+<h2 class="serif" style="font-size: 52px; line-height: 1">Portugal, slowly</h2>
+<div class="row" style="gap: 14px; align-items: flex-end"><span class="serif" style="font-size: 110px; line-height: .8; color: var(--blue)">89</span><span class="col" style="padding-bottom: 6px"><b>days to go</b><span class="sm t3">Leaving Sun 14 Mar 2027</span></span></div>
+<div class="col" style="gap: 8px"><div class="row sp sm"><span class="t2">Ready to go</span><b>4 of 9 booked</b></div><div class="bar" style="height: 8px"><span style="width: 44%; background: var(--blue)"></span></div></div>
+<div class="row wr" style="gap: 8px"><a href="Planner.dc.html" class="btn btn-k">Open the plan<svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"></path></svg></a><a href="Group.dc.html" class="btn btn-o"><svg class="i s16" viewBox="0 0 24 24" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2M9 11a4 4 0 1 0 0-8 4 4 0 0 0 0 8zM22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"></path></svg>1 open vote</a></div>
+</div>
+</section>
+
+<section class="up a3" style="margin-top: 56px">
+<div class="row sp wr" style="gap: 12px; margin-bottom: 18px"><div class="seg"><sc-for list="{{tabs}}" as="t" hint-placeholder-count="3"><button type="button" class="{{t.cls}}" onClick="{{t.pick}}">{{t.label}}</button></sc-for></div><span class="sm t3">{{countLabel}}</span></div>
+<div class="g-m1" style="display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 26px 20px">
+<sc-for list="{{cards}}" as="c" hint-placeholder-count="4"><a href="Planner.dc.html" class="stamp lift zoom" style="transform: rotate({{c.r}}); --r: {{c.r}}; display: block; position: relative; animation: pm-deal .6s both; animation-delay: {{c.d}}">
+<div class="ph" style="aspect-ratio: 4 / 5; --tone: {{c.tone}}"><div class="in"></div><span class="cap">img · {{c.cap}}</span></div>
+<div class="col" style="padding: 10px 4px 4px; gap: 2px"><b class="serif" style="font-size: 23px; line-height: 1.1">{{c.name}}</b><span class="xs t3">{{c.meta}}</span></div>
+<sc-if value="{{c.visited}}" hint-placeholder-val="{{ false }}"><span class="postmark" style="right: 10px; top: 14px; width: 84px; height: 84px; color: #fbfbf7; font-size: 8.5px; transform: rotate(-12deg); opacity: .9"><span>Visited<br><b style="font-size: 11px">{{c.when}}</b></span></span></sc-if>
+<sc-if value="{{c.draft}}" hint-placeholder-val="{{ false }}"><span class="tag tg-s" style="position: absolute; top: 18px; left: 18px">Draft</span></sc-if>
+</a></sc-for>
+<a href="Main.dc.html#plan" class="col lift" style="aspect-ratio: auto; min-height: 340px; border: 2px dashed var(--line-2); border-radius: 6px; align-items: center; justify-content: center; gap: 10px; color: var(--ink-2)"><span style="width: 54px; height: 54px; border-radius: 50%; background: var(--surface); display: grid; place-items: center; border: 1px solid var(--line)"><svg class="i s24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14"></path></svg></span><b class="serif" style="font-size: 24px">Start a new trip</b><span class="xs t3">One sentence is enough</span></a>
+</div>
+</section>
+
+<section class="up a4" style="margin-top: 56px; border-top: 1.5px solid var(--ink); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr))" aria-label="Your travel so far">
+<div class="col" style="padding: 22px 22px 0 0"><span class="serif" style="font-size: 56px; line-height: 1">7</span><span class="sm t2">countries</span></div>
+<div class="col" style="padding: 22px 22px 0; border-left: 1px solid var(--line)"><span class="serif" style="font-size: 56px; line-height: 1">9</span><span class="sm t2">trips planned here</span></div>
+<div class="col" style="padding: 22px 22px 0; border-left: 1px solid var(--line)"><span class="serif" style="font-size: 56px; line-height: 1">64</span><span class="sm t2">nights away</span></div>
+<div class="col" style="padding: 22px 0 0 22px; border-left: 1px solid var(--line)"><span class="serif" style="font-size: 56px; line-height: 1">1,840</span><span class="sm t2">km by train</span></div>
+</section>
+</div>
+
+</main>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":2050}}'>
+const TRIP = { name: 'Portugal, slowly', dates: '14–19 Mar 2027', people: 4 };
+const PEOPLE = [['Nadia', 'NP', '#f2c94c', '#13212c'], ['Isuru', 'IW', '#2442c9', '#fff'], ['Mei', 'ML', '#e5542a', '#fff'], ['Tom', 'TB', '#2f6e4f', '#fff']];
+const KIND = { fly: ['Flight', 'tg-b'], stay: ['Stay', 'tg-g'], walk: ['Wander', 'tg-n'], see: ['Sight', 'tg-o'], food: ['Food', 'tg-s'], train: ['Train', 'tg-b'], view: ['Viewpoint', 'tg-o'], tour: ['Tour', 'tg-o'] };
+const DAYS = [
+  { n: 1, date: 'Sun 14 Mar', city: 'Lisbon', title: 'Land, then Alfama', wx: '19°', wxi: 'sun', walk: '4.2 km', cost: 96, stops: [
+    ['11:40', 'fly', 'Land at Lisbon airport', 'TP from Colombo via Doha', 0, 'Metro red line, 35 min', 120, 640],
+    ['13:30', 'stay', 'Check in at Casa do Largo', 'Alfama · 3 nights', 0, '8 min walk', 330, 470],
+    ['15:00', 'walk', 'Alfama lanes and Sé Cathedral', '2 h · steep, wear trainers', 0, '6 min walk', 380, 420],
+    ['17:40', 'view', 'Miradouro de Santa Luzia', 'Golden hour over the river', 0, '12 min walk', 450, 400],
+    ['19:30', 'food', 'Dinner and fado in Mouraria', 'Table for 4 at 19:30', 96, '', 410, 330]] },
+  { n: 2, date: 'Mon 15 Mar', city: 'Lisbon', title: 'Belém by the river', wx: '18°', wxi: 'cloud', walk: '7.8 km', cost: 168, stops: [
+    ['09:30', 'food', 'Custard tarts in Belém', 'Go early, the queue grows by 10', 12, 'Tram 15E, 25 min', 120, 470],
+    ['10:30', 'see', 'Jerónimos Monastery', '1 h 15 · book a 10:30 slot', 48, '10 min walk', 190, 430],
+    ['13:00', 'walk', 'Riverside walk to MAAT', '2.5 km along the Tagus', 0, 'Bus 728, 15 min', 290, 480],
+    ['16:00', 'walk', 'LX Factory', 'Bookshops and coffee', 28, 'Tram + walk, 30 min', 360, 400],
+    ['18:40', 'view', 'Sunset at Senhora do Monte', 'Highest viewpoint in the city', 0, '', 470, 300]] },
+  { n: 3, date: 'Tue 16 Mar', city: 'Sintra', title: 'Palaces in the hills', wx: '16°', wxi: 'cloud', walk: '9.1 km', cost: 188, stops: [
+    ['08:40', 'train', 'Train Rossio → Sintra', '40 min · €2.40 each way', 19, 'Bus 434, 20 min', 140, 500],
+    ['10:00', 'see', 'Pena Palace', 'Timed entry 10:00 · 2 h', 80, '25 min walk downhill', 300, 280],
+    ['13:00', 'food', 'Lunch in Sintra village', 'Try the travesseiros', 64, '8 min walk', 250, 420],
+    ['14:30', 'see', 'Quinta da Regaleira', 'The initiation well · 1 h 30', 60, 'Train back, 40 min', 420, 380],
+    ['19:30', 'food', 'Dinner back in Alfama', 'Easy night', 0, '', 520, 460]] },
+  { n: 4, date: 'Wed 17 Mar', city: 'Porto', title: 'North by train', wx: '15°', wxi: 'umbrella', walk: '3.6 km', cost: 152, stops: [
+    ['10:09', 'train', 'Alfa Pendular to Porto', '2 h 50 · seats 34–37, coach 5', 132, 'Metro D, 12 min', 160, 520],
+    ['13:30', 'stay', 'Check in by the Ribeira', '2 nights · river view', 0, '5 min walk', 300, 470],
+    ['15:30', 'see', 'São Bento station tiles', '20 min · free', 0, '15 min walk', 330, 340],
+    ['18:10', 'view', 'Sunset on Dom Luís I Bridge', 'Top deck, bring a jacket', 0, '10 min walk', 430, 420],
+    ['20:00', 'food', 'Francesinha supper', 'Hearty, share one', 20, '', 500, 330]] },
+  { n: 5, date: 'Thu 18 Mar', city: 'Porto', title: 'Port, tiles and the river', wx: '17°', wxi: 'sun', walk: '6.4 km', cost: 212, stops: [
+    ['10:00', 'walk', 'Bolhão market and Rua de Santa Catarina', 'Breakfast on the go', 24, '12 min walk', 200, 300],
+    ['12:00', 'tour', 'Six-bridges river cruise', '50 min · from the Ribeira', 72, 'Cross the bridge, 10 min', 300, 470],
+    ['15:00', 'tour', 'Port cellar tasting in Gaia', '3 ports each · 1 h', 88, '8 min walk uphill', 420, 520],
+    ['18:20', 'view', 'Jardim do Morro', 'Sunset over the old town', 0, 'Walk back, 15 min', 470, 410],
+    ['20:00', 'food', 'Last big dinner', 'Seafood rice for four', 28, '', 380, 360]] },
+  { n: 6, date: 'Fri 19 Mar', city: 'Porto', title: 'Slow morning, fly home', wx: '18°', wxi: 'sun', walk: '2.1 km', cost: 40, stops: [
+    ['10:30', 'food', 'Long breakfast in Cedofeita', 'No alarms today', 40, '10 min walk', 220, 360],
+    ['12:30', 'walk', 'Gift shopping: tins and tiles', 'Conservas for home', 0, 'Metro E, 30 min', 330, 410],
+    ['17:15', 'fly', 'Flight OPO → Colombo', 'Check-in closes 16:15', 0, '', 480, 520]] }
+];
+const fmtE = (n) => '€' + n.toLocaleString('en-US');
+const ICON = { fly: 'plane', stay: 'bed', walk: 'walk', see: 'camera', food: 'fork', train: 'train', view: 'sun', tour: 'compass' };
+const kflags = (k) => ({ k_fly: k === 'fly', k_stay: k === 'stay', k_walk: k === 'walk', k_see: k === 'see', k_food: k === 'food', k_train: k === 'train', k_view: k === 'view', k_tour: k === 'tour' });
+class Component extends DCLogic {
+  renderVals() {
+    const st = this.state || {};
+    const T = [
+      ['Kyoto in November', '7 days · Nov 2027 · just you', '#e2c4b5', 'maple leaves over a temple', 'draft', '-1deg', ''],
+      ['Iceland ring road', '9 days · dates not set · 2 people', '#c7d3d8', 'road through lava fields', 'draft', '1.2deg', ''],
+      ['Hill country by train', '5 days · Aug 2026 · 3 friends', '#cbd9c2', 'blue train on the Nine Arches', 'past', '1deg', 'Aug 26'],
+      ['Istanbul for four days', '4 days · Apr 2026 · with Mei', '#d9d0bf', 'ferry crossing at dusk', 'past', '-1.4deg', 'Apr 26'],
+      ['Hanoi to Hội An', '8 days · Jan 2026 · 4 friends', '#e3d6b8', 'lanterns over a river', 'past', '.6deg', 'Jan 26']
+    ];
+    const TB = [['All trips', null], ['Drafts', 'draft'], ['Been there', 'past']];
+    const tb = st.tb ?? 0;
+    const list = T.filter((t) => !TB[tb][1] || t[4] === TB[tb][1]);
+    return {
+      flipT: st.f ? 'rotateY(180deg)' : 'rotateY(0deg)', flip: () => this.setState({ f: !st.f }),
+      tabs: TB.map(([label], i) => ({ label, cls: i === tb ? 'on' : '', pick: () => this.setState({ tb: i }) })),
+      countLabel: list.length + (list.length === 1 ? ' trip' : ' trips'),
+      cards: list.map(([name, meta, tone, cap, kind, r, when], i) => ({ name, meta, tone, cap, r, when, visited: kind === 'past', draft: kind === 'draft', d: (i * 0.08).toFixed(2) + 's' }))
+    };
+  }
+}
+
+</script>
+</body>
+</html>
