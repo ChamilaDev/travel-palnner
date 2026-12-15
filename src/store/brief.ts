@@ -25,12 +25,23 @@ export const BRIEF_LABELS: Record<BriefKey, string> = {
 
 type BriefIndex = Record<BriefKey, number>
 
+/** The three quick questions asked while the first draft is written. */
+export const DRAFT_QUESTIONS = [
+  { q: 'Sintra: a day trip, or one night there?', options: ['Day trip', 'Stay one night'] },
+  { q: 'Add a Douro valley wine day in Porto?', options: ['Yes, on day 6', 'Let the group vote', 'No'] },
+  { q: 'Dinners?', options: ['Local tascas', 'One splurge night'] },
+] as const
+
 interface BriefState {
   index: BriefIndex
   /** Move a token to its next option (wraps around). */
   cycle: (key: BriefKey) => void
   set: (key: BriefKey, i: number) => void
   reset: () => void
+  /** Question index → chosen option index */
+  answers: Record<number, number>
+  /** Choose an option; choosing it again clears the answer. */
+  answer: (q: number, option: number) => void
 }
 
 const START: BriefIndex = { days: 0, where: 0, who: 0, pace: 0, love: 0, budget: 0 }
@@ -42,7 +53,15 @@ export const useBrief = create<BriefState>()(
       cycle: (key) =>
         set((s) => ({ index: { ...s.index, [key]: (s.index[key] + 1) % BRIEF_OPTIONS[key].length } })),
       set: (key, i) => set((s) => ({ index: { ...s.index, [key]: i % BRIEF_OPTIONS[key].length } })),
-      reset: () => set({ index: START }),
+      reset: () => set({ index: START, answers: {} }),
+      answers: {},
+      answer: (q, option) =>
+        set((s) => {
+          const answers = { ...s.answers }
+          if (answers[q] === option) delete answers[q]
+          else answers[q] = option
+          return { answers }
+        }),
     }),
     { name: 'postmark-brief', version: 1 },
   ),

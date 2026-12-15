@@ -33,6 +33,8 @@ interface PlanState {
   /** Replace a day's stops as one undoable change. */
   commit: (day: number, stops: PlanStop[], label: string, reply?: string) => void
   moveStop: (day: number, from: number, to: number) => void
+  /** Add a stop of your own in time order, tagged "Added", and select it. */
+  addStop: (day: number, stop: Omit<PlanStop, 'id' | 'tag'>) => void
   removeStop: (day: number, id: string) => void
   /** Swap a stop for an alternative; it keeps its time and map position and is tagged "Swapped". */
   swapStop: (day: number, id: string, alt: Partial<PlanStop> & Pick<PlanStop, 'name'>) => void
@@ -69,14 +71,22 @@ export const usePlan = create<PlanState>()(
         const next = stops.slice()
         const [moved] = next.splice(from, 1)
         next.splice(to, 0, moved)
-        get().commit(day, next, `Moved ${moved.name}`)
+        const where = to < from ? 'earlier' : 'later'
+        get().commit(day, next, `Moved ${moved.name}`, `Moved “${moved.name}” ${where}. Times will re-check when you save.`)
+      },
+
+      addStop: (day, input) => {
+        const stop: PlanStop = { ...input, id: `custom-${Date.now().toString(36)}`, tag: 'Added' }
+        const stops = get().stopsByDay[day] ?? []
+        get().commit(day, insertByTime(stops, stop), `Added ${stop.name}`, `Added “${stop.name}” at ${stop.time}.`)
+        set({ selectedStopId: stop.id })
       },
 
       removeStop: (day, id) => {
         const stops = get().stopsByDay[day] ?? []
         const gone = stops.find((s) => s.id === id)
         if (!gone) return
-        get().commit(day, stops.filter((s) => s.id !== id), `Removed ${gone.name}`, `Removed ${gone.name} from day ${day}.`)
+        get().commit(day, stops.filter((s) => s.id !== id), `Removed ${gone.name}`, `Removed “${gone.name}”.`)
         if (get().selectedStopId === id) set({ selectedStopId: null })
       },
 
@@ -86,7 +96,7 @@ export const usePlan = create<PlanState>()(
         if (!old) return
         const tag: ChangeTag = 'Swapped'
         const next = stops.map((s) => (s.id === id ? { ...s, ...alt, id: s.id, time: s.time, map: s.map, tag } : s))
-        get().commit(day, next, `Swapped ${old.name}`, `Swapped ${old.name} for ${alt.name}, same time (${old.time}).`)
+        get().commit(day, next, `Swapped ${old.name}`, `Swapped “${old.name}” for ${alt.name}, same time (${old.time}).`)
       },
 
       addFromShelf: (ideaId) => {
@@ -116,14 +126,14 @@ export const usePlan = create<PlanState>()(
           // Anything added from the shelf in that change goes back on the shelf.
           const now = s.stopsByDay[last.day] ?? []
           const returned = now
-            .filter((st) => st.tag === 'Added' && !last.prev.some((p) => p.id === st.id))
+            .filter((st) => st.id.startsWith('added-') && !last.prev.some((p) => p.id === st.id))
             .map((st) => st.id.split('-')[1])
-            .filter((id) => id && !s.shelf.includes(id))
+            .filter((id) => IDEAS_BOARD.some((i) => i.id === id) && !s.shelf.includes(id))
           return {
             stopsByDay: { ...s.stopsByDay, [last.day]: last.prev },
             history: history.slice(0, -1),
             selectedDay: last.day,
-            lastReply: `Undid: ${last.label}.`,
+            lastReply: `Undone: ${last.label.charAt(0).toLowerCase()}${last.label.slice(1)}.`,
             shelf: [...s.shelf, ...returned],
           }
         })

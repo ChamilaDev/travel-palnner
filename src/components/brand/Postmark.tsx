@@ -17,7 +17,7 @@ interface PostmarkProps {
   top?: string
   /** Middle line, bold and larger, e.g. "14 · III · 27" */
   middle?: string
-  /** Bottom line */
+  /** Bottom line; pass an empty string to leave it out */
   bottom?: string
   tone?: PostmarkTone
   /** Resting rotation in degrees. Default -10. */
@@ -67,8 +67,12 @@ export function Postmark({
         <b className="font-medium" style={{ fontSize: 14 * scale }}>
           {middle}
         </b>
-        <br />
-        {bottom}
+        {bottom && (
+          <>
+            <br />
+            {bottom}
+          </>
+        )}
       </span>
     </span>
   )

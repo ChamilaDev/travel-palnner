@@ -1,6 +1,11 @@
 import { clsx, type ClassValue } from 'clsx'
-import { twMerge } from 'tailwind-merge'
+import { extendTailwindMerge } from 'tailwind-merge'
 import { BUDGET } from '@/data/trip'
+
+/** Our type scale utilities (text-d1 … text-h3) are font sizes, not colours, so later sizes override them. */
+const twMerge = extendTailwindMerge({
+  extend: { classGroups: { 'font-size': [{ text: ['d1', 'd2', 'h1', 'h2', 'h3'] }] } },
+})
 
 export function cn(...inputs: ClassValue[]) {
   return twMerge(clsx(inputs))

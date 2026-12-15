@@ -136,7 +136,7 @@ export function AppNav() {
         <TripSwitcher />
         <TripTabs className="ml-2 hidden lg:flex" />
         <span className="grow" />
-        <AvatarStack people={PEOPLE} size={32} className="mr-1 hidden md:flex" />
+        <AvatarStack people={PEOPLE} size={32} className="mr-1 hidden md:flex lg:hidden xl:flex" />
         <Button variant="outline" size="sm" onClick={share} className="hidden sm:inline-flex">
           <Share aria-hidden />
           Share
