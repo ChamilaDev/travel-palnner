@@ -38,6 +38,8 @@ interface PlanState {
   removeStop: (day: number, id: string) => void
   /** Swap a stop for an alternative; it keeps its time and map position and is tagged "Swapped". */
   swapStop: (day: number, id: string, alt: Partial<PlanStop> & Pick<PlanStop, 'name'>) => void
+  /** Put an idea (from IDEAS_BOARD) into a day at 17:00; it leaves the shelf if it was there. */
+  addIdea: (ideaId: string, day: number) => void
   /** Move an idea from the shelf into the selected day at 17:00. */
   addFromShelf: (ideaId: string) => void
   undo: () => void
@@ -99,10 +101,9 @@ export const usePlan = create<PlanState>()(
         get().commit(day, next, `Swapped ${old.name}`, `Swapped “${old.name}” for ${alt.name}, same time (${old.time}).`)
       },
 
-      addFromShelf: (ideaId) => {
+      addIdea: (ideaId, day) => {
         const idea = IDEAS_BOARD.find((i) => i.id === ideaId)
         if (!idea) return
-        const day = get().selectedDay
         const stop: PlanStop = {
           id: `added-${ideaId}-${Date.now().toString(36)}`,
           time: '17:00',
@@ -117,6 +118,8 @@ export const usePlan = create<PlanState>()(
         get().commit(day, insertByTime(get().stopsByDay[day] ?? [], stop), `Added ${idea.name}`, `Added “${idea.name}” at 17:00.`)
         set((s) => ({ shelf: s.shelf.filter((x) => x !== ideaId) }))
       },
+
+      addFromShelf: (ideaId) => get().addIdea(ideaId, get().selectedDay),
 
       undo: () => {
         const { history } = get()
@@ -154,3 +157,11 @@ export const usePlan = create<PlanState>()(
 /** Stops of one day (stable reference from the store). */
 export const useDayStops = (day: number) => usePlan((s) => s.stopsByDay[day] ?? EMPTY)
 const EMPTY: PlanStop[] = []
+
+/** The day an idea was added to, if it is in the plan. */
+export function dayOfIdea(stopsByDay: Record<number, PlanStop[]>, ideaId: string): number | null {
+  for (const [day, stops] of Object.entries(stopsByDay)) {
+    if (stops.some((s) => s.id.startsWith(`added-${ideaId}-`))) return Number(day)
+  }
+  return null
+}
